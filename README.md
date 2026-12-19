@@ -2,6 +2,8 @@
 
 A virtual fitting room for wedding dresses. Design a gown, upload a full-length photo, and see the dress placed on your own body.
 
+**[Open the live app](https://eldar0904.github.io/bridal-fitting-room/)**
+
 ![Three gowns in arched gold mirrors](cover.png)
 
 **Status:** working prototype. The gowns are illustrations, not real shop dresses.
@@ -27,6 +29,8 @@ Then open http://localhost:8765.
 
 An internet connection is needed for the fonts and for body detection, which loads [MediaPipe Pose](https://www.npmjs.com/package/@mediapipe/pose) from jsDelivr the first time a photo is fitted.
 
+Pushing to `main` publishes the app through GitHub Pages.
+
 ## Files
 
 | File | Purpose |
@@ -38,12 +42,10 @@ An internet connection is needed for the fonts and for body detection, which loa
 ## Known limits
 
 - The gown is a flat illustration. It does not drape, follow a pose or go behind the arms, and it does not predict size or fit.
-- The mermaid gown shows fold lines and corners of the train outside the skirt.
 - The phone layout has been checked in a phone-sized browser window, not on a physical phone.
 
 ## Next steps
 
-- Fix the mermaid gown.
 - Choose the audience: brides, or bridal shops showing their own dresses.
 - Named ready-made gowns with a booking button, a before/after slider, and side-by-side saved looks.
 - Explore AI try-on with real dress photos.
