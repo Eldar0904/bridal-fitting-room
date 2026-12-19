@@ -2,7 +2,7 @@
 
 A virtual fitting room for wedding dresses. Design a gown, upload a full-length photo, and see the dress placed on your own body.
 
-**[Open the live app](https://eldar0904.github.io/bridal-fitting-room/)**
+**[Landing page](https://eldar0904.github.io/bridal-fitting-room/)** · **[Open the live app](https://eldar0904.github.io/bridal-fitting-room/app/)**
 
 ![Three gowns in arched gold mirrors](cover.png)
 
@@ -19,23 +19,26 @@ A virtual fitting room for wedding dresses. Design a gown, upload a full-length 
 
 ## Run it
 
-The whole app is one file, `index.html`, with no build step. From this folder:
+The landing page and the app are plain HTML files with no build step. From this folder:
 
 ```
 python -m http.server 8765
 ```
 
-Then open http://localhost:8765.
+Then open http://localhost:8765 for the landing page, or http://localhost:8765/app/ for the app.
 
 An internet connection is needed for the fonts and for body detection, which loads [MediaPipe Pose](https://www.npmjs.com/package/@mediapipe/pose) from jsDelivr the first time a photo is fitted.
 
-Pushing to `main` publishes the app through GitHub Pages.
+Pushing to `main` publishes both through GitHub Pages.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The app: page, styles and code |
+| `index.html` | Landing page |
+| `app/index.html` | The app: page, styles and code |
+| `gowns.js` | Gown drawings for the landing page, generated from the app |
+| `tools/sync_gowns.py` | Regenerates `gowns.js`. Run it after changing a gown in the app |
 | `cover.png` | Cover image, 1600 × 720 |
 | `tools/make_cover.py` | Builds `cover.html` from the app's own gown drawings. Run it from the project folder, then screenshot the page at 1600 × 720 to update the cover |
 

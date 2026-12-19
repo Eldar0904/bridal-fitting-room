@@ -1,5 +1,5 @@
 import re
-s=open('index.html',encoding='utf-8').read()
+s=open('app/index.html',encoding='utf-8').read()
 js=s[s.index('const SIL='):s.index('let st=')]
 man=re.search(r'<g id="mannequin"[^>]*>(.*?)</g>\s*<g id="dress"',s,re.S).group(1)
 html='''<!DOCTYPE html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400&display=swap" rel=stylesheet>
