@@ -6,7 +6,7 @@
 <title>Bridal Fitting Room</title>
 <meta name="claude:search" content="A virtual fitting room for wedding dresses with a guided photo, fit and style flow. On phones the mirror fills the screen and options sit in a tabbed bottom panel. Pick a silhouette, neckline, fabric colour, sleeves, veil and train, then upload a full-length photo and drag the gown into place to see how it looks. Styled like a boutique fitting room with an arched gilt mirror in a blush alcove; body detection fits the gown to the photo automatically, with tap-to-fit as a backup, and saved looks can be compared side by side. Also known as a bridal try-on or dress configurator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, tender and elegant: few hues, fine detail, air
    IDEA a bridal boutique fitting room: arched gilt mirror in a blush alcove, the gown rail beside it
@@ -20,9 +20,15 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+/* Jost has no Kazakh letters */
+:lang(kk) body{font-family:Montserrat,system-ui,sans-serif;font-size:15px}
+.langs{display:flex;flex:none;gap:2px}
+.langs button{min-width:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:none;font:500 14px/1 Montserrat,system-ui,sans-serif;color:var(--soft)}
+.langs button:hover{color:var(--ink)}
+.langs button[aria-current]{color:var(--rose);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 32px;padding-bottom:18px}
-h1{font:600 clamp(34px,5vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-bottom:18px}
+h1{font:600 clamp(34px,5vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 auto 0 0}
 .top p{margin:0;max-width:52ch;color:var(--soft)}
 h2{font:600 32px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
 .room{background:var(--alc);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
@@ -88,8 +94,10 @@ button:focus-visible,input:focus-visible,label.file:focus-within{outline:2px sol
 #status:empty{display:none}
 @media(min-width:821px){#fitGrp{display:none}}
 @media(max-width:820px){
-.top{padding-block:12px 10px;align-items:center}
-h1{font-size:28px}
+.top{padding-block:6px 10px;gap:0 8px}
+h1{font-size:25px}
+.langs button{min-width:40px}
+.steps{order:3;width:100%}
 .room{grid-template-columns:minmax(0,1fr);gap:0;padding:0;align-items:stretch}
 .mirror{position:relative;height:max(380px,calc(100svh - 290px));padding:8px 16px 0;align-content:stretch}
 .fig{height:100%;width:auto;max-width:100%}
@@ -119,13 +127,14 @@ h1{font-size:28px}
 <body>
 <header class="band top">
   <h1>Bridal fitting room</h1>
-  <ol class="steps" id="steps" aria-label="Progress"><li data-s="start">Photo</li><li data-s="fit">Fit</li><li data-s="style">Style</li></ol>
+  <ol class="steps" id="steps" aria-label="Progress" data-la="progress"><li data-s="start" data-l="photo">Photo</li><li data-s="fit" data-l="fit">Fit</li><li data-s="style" data-l="style">Style</li></ol>
+  <div class="langs" id="langs" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="kk" lang="kk" aria-label="Қазақша">ҚАЗ</button><button data-lang="ru" lang="ru" aria-label="Русский">РУС</button></div>
 </header>
 
 <main class="band room">
-  <section class="mirror" aria-label="Mirror">
+  <section class="mirror" aria-label="Mirror" data-la="mirror">
     <div class="fig" id="fig">
-      <svg id="m" viewBox="0 0 600 800" role="img" aria-label="Mirror showing the selected gown">
+      <svg id="m" viewBox="0 0 600 800" role="img" aria-label="Mirror showing the selected gown" data-la="mirrorImg">
         <defs>
           <clipPath id="arch"><path d="M40 790V300A260 260 0 0 1 560 300V790Z"/></clipPath>
           <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--glass)"/><stop offset="1" stop-color="var(--glass2)"/></linearGradient>
@@ -144,7 +153,7 @@ h1{font-size:28px}
             <path d="M-23 -64Q-24 -92 0 -92Q24 -92 23 -64Q20 -80 0 -80Q-20 -80 -23 -64Z" fill="#6b4a3e"/>
             <ellipse cx="0" cy="-94" rx="11" ry="8" fill="#6b4a3e"/>
           </g>
-          <g id="dress" tabindex="0" aria-label="Gown. Drag to move, arrow keys nudge, plus and minus resize."><g id="dressInner"></g></g>
+          <g id="dress" tabindex="0" aria-label="Gown. Drag to move, arrow keys nudge, plus and minus resize." data-la="gownKeys"><g id="dressInner"></g></g>
           <g id="guides" pointer-events="none"></g>
         </g>
         <path d="M40 790V300A260 260 0 0 1 560 300V790Z" fill="none" stroke="url(#frameG)" stroke-width="14"/>
@@ -152,65 +161,65 @@ h1{font-size:28px}
         <path d="M282 34Q300 6 318 34Q300 26 282 34Z" fill="url(#frameG)"/>
         <circle cx="300" cy="20" r="6" fill="url(#frameG)"/>
       </svg>
-      <div class="drop">Drop your photo here</div>
+      <div class="drop" data-l="drop">Drop your photo here</div>
       <div class="scan" id="scan" hidden><div class="beam"></div></div>
       <div class="welcome" id="welcome">
         <div class="wcard">
-          <h2>Try a gown on you</h2>
-          <p>Upload a full-length photo. We find your shoulders, hips and feet and fit the dress for you.</p>
-          <label class="file">Upload photo<input type="file" id="file2" accept="image/*"></label>
-          <button class="link" id="skip">Try the mannequin first</button>
-          <p class="note">Your photo never leaves this browser.</p>
+          <h2 data-l="wTitle">Try a gown on you</h2>
+          <p data-l="wText">Upload a full-length photo. We find your shoulders, hips and feet and fit the dress for you.</p>
+          <label class="file"><span data-l="upload">Upload photo</span><input type="file" id="file2" accept="image/*"></label>
+          <button class="link" id="skip" data-l="skip">Try the mannequin first</button>
+          <p class="note" data-l="wNote">Your photo never leaves this browser.</p>
         </div>
       </div>
     </div>
     <div class="fit" id="fitBox">
-      <label for="size">Size<input type="range" id="size" min="50" max="220" value="110"></label>
-      <label for="rot">Tilt<input type="range" id="rot" min="-20" max="20" value="0"></label>
-      <label for="see">See-through<input type="range" id="see" min="0" max="85" value="0"></label>
+      <label for="size"><span data-l="size">Size</span><input type="range" id="size" min="50" max="220" value="110"></label>
+      <label for="rot"><span data-l="tilt">Tilt</span><input type="range" id="rot" min="-20" max="20" value="0"></label>
+      <label for="see"><span data-l="see">See-through</span><input type="range" id="see" min="0" max="85" value="0"></label>
       <button class="ghost" id="compare" aria-pressed="false">Hide dress</button>
     </div>
     <p id="status" aria-live="polite"></p>
   </section>
 
-  <aside class="panel" id="panel" aria-label="Dress options">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Option groups"></div>
+  <aside class="panel" id="panel" aria-label="Dress options" data-la="options">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Option groups" data-la="groups"></div>
     <div class="grp" data-tab="photo">
-      <h3>Your photo</h3>
+      <h3 data-l="yourPhoto">Your photo</h3>
       <div class="row">
-        <label class="file">Upload photo<input type="file" id="file" accept="image/*"></label>
-        <button class="ghost" id="autofit" disabled>Auto-fit</button>
-        <button class="ghost" id="tapfit">Fit by tapping</button>
-        <button class="ghost" id="clearPhoto" hidden>Use mannequin</button>
+        <label class="file"><span data-l="upload">Upload photo</span><input type="file" id="file" accept="image/*"></label>
+        <button class="ghost" id="autofit" disabled data-l="autofit">Auto-fit</button>
+        <button class="ghost" id="tapfit" data-l="tapfit">Fit by tapping</button>
+        <button class="ghost" id="clearPhoto" hidden data-l="mannequin">Use mannequin</button>
       </div>
-      <p class="note">Front-facing, full length, arms slightly away from the body works best. Body detection finds your shoulders, hips and feet and fits the gown for you. It runs in this browser; your photo is never uploaded.</p>
+      <p class="note" data-l="photoNote">Front-facing, full length, arms slightly away from the body works best. Body detection finds your shoulders, hips and feet and fits the gown for you. It runs in this browser; your photo is never uploaded.</p>
     </div>
-    <div class="grp" data-tab="shape"><h3>Silhouette</h3><div class="thumbs" id="sil"></div></div>
-    <div class="grp" data-tab="neck"><h3>Neckline</h3><div class="chips" id="neck"></div></div>
-    <div class="grp" data-tab="fabric"><h3>Fabric</h3><div class="sws" id="color"></div></div>
-    <div class="grp" data-tab="veil"><h3>Veil</h3><div class="chips" id="veil"></div></div>
-    <div class="grp" data-tab="details"><h3>Sleeves</h3><div class="chips" id="sleeves"></div></div>
+    <div class="grp" data-tab="shape"><h3 data-l="silhouette">Silhouette</h3><div class="thumbs" id="sil"></div></div>
+    <div class="grp" data-tab="neck"><h3 data-l="neckline">Neckline</h3><div class="chips" id="neck"></div></div>
+    <div class="grp" data-tab="fabric"><h3 data-l="fabric">Fabric</h3><div class="sws" id="color"></div></div>
+    <div class="grp" data-tab="veil"><h3 data-l="veil">Veil</h3><div class="chips" id="veil"></div></div>
+    <div class="grp" data-tab="details"><h3 data-l="sleeves">Sleeves</h3><div class="chips" id="sleeves"></div></div>
     <div class="grp" data-tab="details">
-      <h3>Details</h3>
+      <h3 data-l="details">Details</h3>
       <div class="row">
-        <label><input type="checkbox" id="lace"> Lace overlay</label>
-        <label><input type="checkbox" id="sash"> Gold sash</label>
-        <label class="trainl" for="train">Train length<input type="range" id="train" min="0" max="140" value="40"></label>
+        <label><input type="checkbox" id="lace"> <span data-l="lace">Lace overlay</span></label>
+        <label><input type="checkbox" id="sash"> <span data-l="sash">Gold sash</span></label>
+        <label class="trainl" for="train"><span data-l="trainLen">Train length</span><input type="range" id="train" min="0" max="140" value="40"></label>
       </div>
     </div>
     <div class="grp" data-tab="fit" id="fitGrp"></div>
     <div class="grp" data-tab="save"><div class="row">
-      <button class="primary" id="save">Save this look</button>
-      <button class="ghost" id="copy">Copy description</button>
-      <button class="ghost" id="reset">Re-centre</button>
+      <button class="primary" id="save" data-l="save">Save this look</button>
+      <button class="ghost" id="copy" data-l="copy">Copy description</button>
+      <button class="ghost" id="reset" data-l="reset">Re-centre</button>
     </div></div>
   </aside>
 </main>
 
 <section class="band" aria-labelledby="lh">
-  <h2 id="lh">Saved looks</h2>
+  <h2 id="lh" data-l="saved">Saved looks</h2>
   <div class="rail" id="looks"></div>
-  <p class="note">Tap a look to put it back on. The two marked “Example” are samples.</p>
+  <p class="note" data-l="savedNote">Tap a look to put it back on. The two marked “Example” are samples.</p>
 </section>
 
 <script>
@@ -264,8 +273,70 @@ function dress(c,p){
 let st={...DEF},looks=[],photoURL=null,uid=0;
 const svg=$('m'),dG=$('dress'),dI=$('dressInner');
 const save=()=>{try{localStorage.setItem('wdfr-cur',JSON.stringify(st));localStorage.setItem('wdfr-looks',JSON.stringify(looks))}catch(_){}};
-const say=t=>{$('status').textContent=t};
-const desc=c=>`${SIL[c.sil].n}, ${NECK[c.neck].toLowerCase()} neckline, ${COL[c.color].n.toLowerCase()}`+(c.lace?', lace overlay':'')+(c.sleeves!=='none'?`, ${SLV[c.sleeves].toLowerCase()} sleeves`:'')+(c.sash?', gold sash':'')+(c.veil!=='none'?`, ${VEIL[c.veil].toLowerCase()} veil`:'')+(c.train>0&&c.sil!=='tea'?`, ${c.train>90?'long':c.train>35?'sweep':'short'} train`:'');
+/* languages. English labels live in the page and in the tables above; the landing page has matching words */
+const EN={
+  title:document.title,sil:Object.fromEntries(Object.entries(SIL).map(([k,v])=>[k,v.n])),col:Object.fromEntries(Object.entries(COL).map(([k,v])=>[k,v.n])),neck:NECK,slv:SLV,veils:VEIL,
+  shape:'Shape',saveTab:'Save',hide:'Hide dress',show:'Show dress',example:'Example',veilOf:v=>`${v.toLowerCase()} veil`,wear:n=>`Wear look ${n}`,remove:n=>`Remove look ${n}`,
+  empty:'No saved looks yet. Dress the mirror, then press “Save this look”.',
+  desc:c=>`${SIL[c.sil].n}, ${c.neck==='vneck'?'V-neckline':NECK[c.neck].toLowerCase()+' neckline'}, ${COL[c.color].n.toLowerCase()}`+(c.lace?', lace overlay':'')+(c.sleeves!=='none'?`, ${SLV[c.sleeves].toLowerCase()} sleeves`:'')+(c.sash?', gold sash':'')+(c.veil!=='none'?`, ${VEIL[c.veil].toLowerCase()} veil`:'')+(c.train>0&&c.sil!=='tea'?`, ${c.train>90?'long':c.train>35?'sweep':'short'} train`:''),
+  mCentred:'Dress re-centred.',mSkip:'Pick a shape and fabric. Upload a photo any time from the Photo tab.',
+  mTap0:'Tap one shoulder in the mirror.',mTap1:'Now tap the other shoulder.',mTap2:'Now tap the floor between the feet.',mTapped:'Fitted. Drag the gown to fine-tune.',mTapOff:'Tap fitting cancelled.',
+  mFinding:'Finding your shoulders, hips and feet…',mNobody:'No person found in this photo. Try a clearer full-length shot, or use “Fit by tapping”.',
+  mFitAll:'Fitted to your shoulders and height. Drag to fine-tune.',mFitHips:'Fitted to your shoulders and hips (feet not visible). Check the length and drag to fine-tune.',
+  mSlow:'Detection is taking too long on this device. Use “Fit by tapping” instead.',mNoLoad:'Automatic fitting could not load here. Use “Fit by tapping” instead.',
+  mNotImage:'That file is not an image.',mMannequin:'Back to the mannequin.',mRestored:'Look restored.',mSaved:'Saved. Compare it with your other looks below.',mCopied:c=>`Copied: ${EN.desc(c)}.`,plain:c=>EN.desc(c)+'.'
+};
+for(const e of document.querySelectorAll('[data-l]'))EN[e.dataset.l]=e.textContent;
+for(const e of document.querySelectorAll('[data-la]'))EN[e.dataset.la]=e.getAttribute('aria-label');
+const listed=(L,c)=>[L.sil[c.sil],L.neck[c.neck].toLowerCase().replace(/^v-/,'V-'),L.col[c.color].toLowerCase(),c.lace&&L.dLace,c.sleeves!=='none'&&`${L.dSleeves}: ${L.slv[c.sleeves].toLowerCase()}`,c.sash&&L.sash.toLowerCase(),c.veil!=='none'&&L.veilOf(L.veils[c.veil]),c.train>0&&c.sil!=='tea'&&`${L.dTrain}: ${L.trains[c.train>90?2:c.train>35?1:0]}`].filter(Boolean).join(', ');
+const KK={
+  title:'Bridal Fitting Room — үйлену көйлегін киіп көру',progress:'Қадамдар',photo:'Фото',fit:'Келтіру',style:'Безендіру',mirror:'Айна',mirrorImg:'Таңдалған көйлек көрінген айна',
+  gownKeys:'Көйлек. Жылжыту үшін сүйреңіз, көрсеткі пернелермен сәл жылжытыңыз, плюс пен минус өлшемін өзгертеді.',options:'Көйлек баптаулары',groups:'Баптау топтары',
+  drop:'Фотоны осында тастаңыз',wTitle:'Көйлекті киіп көріңіз',wText:'Толық бойыңыз түскен фотоны жүктеңіз. Иығыңызды, жамбасыңызды және аяғыңызды тауып, көйлекті бойыңызға келтіреміз.',
+  upload:'Фото жүктеу',skip:'Алдымен манекенмен көру',wNote:'Фотоңыз браузеріңізден шықпайды.',size:'Өлшемі',tilt:'Еңкею',see:'Мөлдірлігі',hide:'Көйлекті жасыру',show:'Көйлекті көрсету',
+  yourPhoto:'Фотоңыз',autofit:'Автоматты келтіру',tapfit:'Түртіп келтіру',mannequin:'Манекенге оралу',
+  photoNote:'Камераға қарап, толық бойыңызбен, қолыңызды денеңізден сәл алшақ ұстап түскен фото ең қолайлы. Бағдарлама иығыңызды, жамбасыңызды және аяғыңызды тауып, көйлекті келтіреді. Бәрі осы браузерде орындалады, фотоңыз ешқайда жүктелмейді.',
+  silhouette:'Пішіні',shape:'Пішіні',neckline:'Мойын ойындысы',fabric:'Мата түсі',veil:'Фата',sleeves:'Жеңі',details:'Бөлшектері',lace:'Шілтер',sash:'Алтын түсті белбеу',trainLen:'Шлейф ұзындығы',
+  saveTab:'Сақтау',save:'Осы нұсқаны сақтау',copy:'Сипаттамасын көшіру',reset:'Ортаға қайтару',saved:'Сақталған нұсқалар',savedNote:'Қайта кигізу үшін нұсқаны түртіңіз. «Үлгі» деп белгіленген екеуі — мысал.',example:'Үлгі',
+  wear:n=>`${n}-нұсқаны кигізу`,remove:n=>`${n}-нұсқаны өшіру`,empty:'Әзірге сақталған нұсқа жоқ. Көйлекті таңдап, «Осы нұсқаны сақтау» түймесін басыңыз.',
+  sil:{ball:'Бал көйлегі',aline:'А-силуэт',mermaid:'Су перісі',sheath:'Тік көйлек',empire:'Ампир',tea:'Миди'},
+  col:{white:'Ақ',ivory:'Піл сүйегі түсті',champagne:'Шампан түсті',blush:'Ақшыл қызғылт',mist:'Күміс түсті',noir:'Түнгі көк'},
+  neck:{sweet:'Жүрек пішінді ойынды',vneck:'V-тәрізді ойынды',off:'Ашық иық',bateau:'Қайық пішінді ойынды'},
+  slv:{none:'Жеңсіз',cap:'Қысқа',long:'Ұзын шілтерлі'},veils:{none:'Фатасыз',finger:'Саусаққа дейін',chapel:'Еденге дейін',cath:'Шлейфті'},
+  veilOf:v=>`фата: ${v.toLowerCase()}`,dLace:'шілтермен',dSleeves:'жеңі',dTrain:'шлейфі',trains:['қысқа','орташа','ұзын'],desc:c=>listed(KK,c),
+  mCentred:'Көйлек ортаға қайтарылды.',mSkip:'Пішіні мен мата түсін таңдаңыз. Фотоны «Фото» бөлімінен кез келген уақытта жүктей аласыз.',
+  mTap0:'Айнадағы бір иықты түртіңіз.',mTap1:'Енді екінші иықты түртіңіз.',mTap2:'Енді екі аяқтың арасындағы еденді түртіңіз.',mTapped:'Келтірілді. Дәлдеу үшін көйлекті сүйреңіз.',mTapOff:'Түртіп келтіру тоқтатылды.',
+  mFinding:'Иығыңыз, жамбасыңыз және аяғыңыз ізделуде…',mNobody:'Бұл фотодан адам табылмады. Толық бой көрінетін анығырақ фотоны жүктеңіз немесе «Түртіп келтіру» түймесін басыңыз.',
+  mFitAll:'Иығыңыз бен бойыңызға келтірілді. Дәлдеу үшін сүйреңіз.',mFitHips:'Иығыңыз бен жамбасыңызға келтірілді (аяғыңыз көрінбейді). Ұзындығын тексеріп, дәлдеу үшін сүйреңіз.',
+  mSlow:'Бұл құрылғыда анықтау тым ұзаққа созылды. Оның орнына «Түртіп келтіру» түймесін басыңыз.',mNoLoad:'Автоматты келтіру жүктелмеді. Оның орнына «Түртіп келтіру» түймесін басыңыз.',
+  mNotImage:'Бұл файл сурет емес.',mMannequin:'Манекенге оралдыңыз.',mRestored:'Нұсқа қайта кигізілді.',mSaved:'Сақталды. Төменде басқа нұсқалармен салыстырыңыз.',mCopied:c=>`Көшірілді: ${KK.desc(c)}.`,plain:c=>KK.desc(c)+'.'
+};
+const RU={
+  title:'Bridal Fitting Room — примерка свадебных платьев',progress:'Шаги',photo:'Фото',fit:'Подгонка',style:'Детали',mirror:'Зеркало',mirrorImg:'Зеркало с выбранным платьем',
+  gownKeys:'Платье. Перетаскивайте его, сдвигайте стрелками, меняйте размер клавишами плюс и минус.',options:'Настройки платья',groups:'Группы настроек',
+  drop:'Перетащите фото сюда',wTitle:'Примерьте платье на себя',wText:'Загрузите фото в полный рост. Мы найдём плечи, бёдра и ступни и подгоним платье по вам.',
+  upload:'Загрузить фото',skip:'Сначала на манекене',wNote:'Фото не покидает ваш браузер.',size:'Размер',tilt:'Наклон',see:'Прозрачность',hide:'Скрыть платье',show:'Показать платье',
+  yourPhoto:'Ваше фото',autofit:'Автоподгонка',tapfit:'Подгонка касанием',mannequin:'Вернуть манекен',
+  photoNote:'Лучше всего подходит фото в полный рост, лицом к камере, руки чуть в стороне от тела. Приложение найдёт плечи, бёдра и ступни и подгонит платье. Всё происходит в этом браузере, фото никуда не загружается.',
+  silhouette:'Силуэт',shape:'Силуэт',neckline:'Вырез',fabric:'Цвет ткани',veil:'Фата',sleeves:'Рукава',details:'Детали',lace:'Кружево',sash:'Золотистый пояс',trainLen:'Длина шлейфа',
+  saveTab:'Сохранить',save:'Сохранить образ',copy:'Скопировать описание',reset:'Вернуть в центр',saved:'Сохранённые образы',savedNote:'Нажмите на образ, чтобы снова его надеть. Два образа с пометкой «Пример» добавлены для примера.',example:'Пример',
+  wear:n=>`Надеть образ ${n}`,remove:n=>`Удалить образ ${n}`,empty:'Сохранённых образов пока нет. Подберите платье и нажмите «Сохранить образ».',
+  sil:{ball:'Бальное',aline:'А-силуэт',mermaid:'Русалка',sheath:'Прямое',empire:'Ампир',tea:'Миди'},
+  col:{white:'Белый',ivory:'Айвори',champagne:'Шампань',blush:'Пудровый',mist:'Серебристый',noir:'Тёмно-синий'},
+  neck:{sweet:'Вырез «сердечко»',vneck:'V-образный вырез',off:'Открытые плечи',bateau:'Вырез «лодочка»'},
+  slv:{none:'Без рукавов',cap:'Короткие',long:'Длинные кружевные'},veils:{none:'Без фаты',finger:'До пальцев',chapel:'До пола',cath:'Со шлейфом'},
+  veilOf:v=>`фата: ${v.toLowerCase()}`,dLace:'с кружевом',dSleeves:'рукава',dTrain:'шлейф',trains:['короткий','средний','длинный'],desc:c=>listed(RU,c),
+  mCentred:'Платье снова в центре.',mSkip:'Выберите силуэт и цвет ткани. Фото можно загрузить в любой момент в разделе «Фото».',
+  mTap0:'Коснитесь одного плеча в зеркале.',mTap1:'Теперь коснитесь второго плеча.',mTap2:'Теперь коснитесь пола между ступнями.',mTapped:'Готово. Перетащите платье, чтобы поправить.',mTapOff:'Подгонка касанием отменена.',
+  mFinding:'Ищем плечи, бёдра и ступни…',mNobody:'На этом фото не удалось найти человека. Попробуйте более чёткий снимок в полный рост или нажмите «Подгонка касанием».',
+  mFitAll:'Платье подогнано по плечам и росту. Перетащите его, чтобы поправить.',mFitHips:'Платье подогнано по плечам и бёдрам (ступни не видны). Проверьте длину и поправьте, если нужно.',
+  mSlow:'На этом устройстве поиск занимает слишком много времени. Нажмите «Подгонка касанием».',mNoLoad:'Автоподгонка не загрузилась. Нажмите «Подгонка касанием».',
+  mNotImage:'Этот файл не является изображением.',mMannequin:'Манекен снова в зеркале.',mRestored:'Образ снова в зеркале.',mSaved:'Образ сохранён. Сравните его с другими ниже.',mCopied:c=>`Скопировано: ${RU.desc(c)}.`,plain:c=>RU.desc(c)+'.'
+};
+const LANG={en:EN,kk:KK,ru:RU};
+let T=EN,ready=false,msg=null;
+/* messages are kept by key, so the one on screen changes with the language */
+const say=(k,...a)=>{msg=k?[k,a]:null;const m=k?T[k]:'';$('status').textContent=typeof m==='function'?m(...a):m};
 const thumb=(c,vb)=>`<svg viewBox="${vb}" aria-hidden="true">${dress(c,'t'+(uid++))}</svg>`;
 
 function place(){dG.setAttribute('transform',`translate(${st.x.toFixed(1)} ${st.y.toFixed(1)}) rotate(${st.r}) scale(${st.s.toFixed(3)})`);$('size').value=Math.round(st.s*100);$('rot').value=st.r}
@@ -277,10 +348,12 @@ function draw(){
   save();
 }
 
-$('sil').innerHTML=Object.entries(SIL).map(([k,v])=>`<button class="thumb" data-k="sil" data-v="${k}"><span></span>${v.n}</button>`).join('');
 const chips=(id,o)=>{$(id).innerHTML=Object.entries(o).map(([k,v])=>`<button class="chip" data-k="${id}" data-v="${k}">${v}</button>`).join('')};
-chips('neck',NECK);chips('sleeves',SLV);chips('veil',VEIL);
-$('color').innerHTML=Object.entries(COL).map(([k,v])=>`<button class="sw" data-k="color" data-v="${k}"><i style="background:${v.h}"></i>${v.n}</button>`).join('');
+function options(){
+  $('sil').innerHTML=Object.keys(SIL).map(k=>`<button class="thumb" data-k="sil" data-v="${k}"><span></span>${T.sil[k]}</button>`).join('');
+  chips('neck',T.neck);chips('sleeves',T.slv);chips('veil',T.veils);
+  $('color').innerHTML=Object.entries(COL).map(([k,v])=>`<button class="sw" data-k="color" data-v="${k}"><i style="background:${v.h}"></i>${T.col[k]}</button>`).join('');
+}
 
 $('panel').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.v;draw();say('')});
 $('lace').addEventListener('change',e=>{st.lace=e.target.checked;draw()});
@@ -289,8 +362,8 @@ $('train').addEventListener('input',e=>{st.train=+e.target.value;draw()});
 $('size').addEventListener('input',e=>{st.s=e.target.value/100;place();save()});
 $('rot').addEventListener('input',e=>{st.r=+e.target.value;place();save()});
 $('see').addEventListener('input',e=>{dI.style.opacity=1-e.target.value/100});
-$('compare').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Show dress':'Hide dress';dG.style.display=on?'none':''});
-$('reset').addEventListener('click',()=>{Object.assign(st,{x:DEF.x,y:DEF.y,s:DEF.s,r:0});place();save();say('Dress re-centred.')});
+$('compare').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?T.show:T.hide;dG.style.display=on?'none':''});
+$('reset').addEventListener('click',()=>{Object.assign(st,{x:DEF.x,y:DEF.y,s:DEF.s,r:0});place();save();say('mCentred')});
 
 /* drag, pinch, wheel, keys */
 const pts=new Map();let drag=null,pinch=null;
@@ -330,17 +403,18 @@ function setStage(s,scanning){
   const order=['start','fit','style'],at=order.indexOf(s);
   for(const li of $('steps').children){const i=order.indexOf(li.dataset.s);li.classList.toggle('done',i<at&&!!photoURL);if(i===at)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')}
 }
-$('skip').addEventListener('click',()=>{setStage('style');say('Pick a shape and fabric. Upload a photo any time from the Photo tab.')});
+$('skip').addEventListener('click',()=>{setStage('style');say('mSkip')});
 
 /* option tabs (phone layout) */
-const TABS=[['photo','Photo'],['shape','Shape'],['neck','Neckline'],['fabric','Fabric'],['veil','Veil'],['details','Details'],['fit','Fit'],['save','Save']];
-$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab" role="tab" data-t="${k}">${n}</button>`).join('');
+const TABS=[['photo','photo'],['shape','shape'],['neck','neckline'],['fabric','fabric'],['veil','veil'],['details','details'],['fit','fit'],['save','saveTab']];
+let tab='shape';
+const tabs=()=>{$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab" role="tab" data-t="${k}">${T[n]}</button>`).join('');setTab(tab)};
 function setTab(k){
+  tab=k;
   for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===k);
   for(const g of document.querySelectorAll('.grp'))g.classList.toggle('on',g.dataset.tab===k);
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)});
-setTab('shape');
 const mq=matchMedia('(max-width:820px)');
 const placeFit=()=>{if(mq.matches)$('fitGrp').appendChild($('fitBox'));else $('status').before($('fitBox'))};
 mq.addEventListener('change',placeFit);placeFit();
@@ -352,10 +426,10 @@ function fitTo(LS,RS,H,A){
   dots([LS,RS,H,A]);clearTimeout(fitTo.t);fitTo.t=setTimeout(()=>{guides.innerHTML=''},2600);
 }
 let taps=null;
-const TAPMSG=['Tap one shoulder in the mirror.','Now tap the other shoulder.','Now tap the floor between the feet.'];
+const TAPMSG=['mTap0','mTap1','mTap2'];
 function tapAt(p){taps.push(p);dots(taps);if(taps.length<3){say(TAPMSG[taps.length]);return}
-  const[a,b,c]=taps;taps=null;$('tapfit').setAttribute('aria-pressed','false');fitTo(a,b,null,c);setStage('style');say('Fitted. Drag the gown to fine-tune.')}
-$('tapfit').addEventListener('click',e=>{if(taps){taps=null;guides.innerHTML='';e.currentTarget.setAttribute('aria-pressed','false');setStage('style');say('Tap fitting cancelled.');return}
+  const[a,b,c]=taps;taps=null;$('tapfit').setAttribute('aria-pressed','false');fitTo(a,b,null,c);setStage('style');say('mTapped')}
+$('tapfit').addEventListener('click',e=>{if(taps){taps=null;guides.innerHTML='';e.currentTarget.setAttribute('aria-pressed','false');setStage('style');say('mTapOff');return}
   taps=[];e.currentTarget.setAttribute('aria-pressed','true');setStage('fit');say(TAPMSG[0])});
 
 /* body detection: MediaPipe Pose, loaded from jsDelivr only when needed */
@@ -372,29 +446,29 @@ function loadPose(){
 async function autoFit(){
   if(!photoURL)return;const btn=$('autofit');btn.disabled=true;
   setStage('fit',true);
-  say('Finding your shoulders, hips and feet…');
+  say('mFinding');
   try{
     const pose=await within(loadPose(),30000,'load');
     const img=new Image();img.src=photoURL;await img.decode();
     pose.reset&&pose.reset();
     const lm=await within(new Promise((res,rej)=>{pose.onResults(r=>res(r.poseLandmarks));pose.send({image:img}).catch(rej)}),45000,'slow');
-    if(!lm){say('No person found in this photo. Try a clearer full-length shot, or use “Fit by tapping”.');return}
+    if(!lm){say('mNobody');return}
     const W=img.naturalWidth,H=img.naturalHeight,k=Math.min(520/W,750/H),ox=40+(520-W*k)/2,oy=40+(750-H*k)/2;
     const pt=i=>({x:ox+lm[i].x*W*k,y:oy+lm[i].y*H*k});
     const vis=(...ix)=>ix.every(i=>(lm[i].visibility??1)>.5);
     const mid=(a,b)=>{const p=pt(a),q=pt(b);return{x:(p.x+q.x)/2,y:(p.y+q.y)/2}};
     const hip=vis(23,24)?mid(23,24):null,ank=vis(27,28)?mid(27,28):null;
     fitTo(pt(11),pt(12),hip,ank);
-    say(ank?'Fitted to your shoulders and height. Drag to fine-tune.':'Fitted to your shoulders and hips (feet not visible). Check the length and drag to fine-tune.');
+    say(ank?'mFitAll':'mFitHips');
   }catch(err){
-    say(err.message==='slow'?'Detection is taking too long on this device. Use “Fit by tapping” instead.':'Automatic fitting could not load here. Use “Fit by tapping” instead.');
+    say(err.message==='slow'?'mSlow':'mNoLoad');
   }finally{btn.disabled=!photoURL;setStage('style')}
 }
 $('autofit').addEventListener('click',autoFit);
 
 /* photo */
 function setPhoto(f){
-  if(!f||!f.type.startsWith('image/')){say('That file is not an image.');return}
+  if(!f||!f.type.startsWith('image/')){say('mNotImage');return}
   if(photoURL)URL.revokeObjectURL(photoURL);
   photoURL=URL.createObjectURL(f);
   const im=$('photo');im.setAttribute('href',photoURL);im.style.display='';
@@ -402,7 +476,7 @@ function setPhoto(f){
   $('autofit').disabled=false;autoFit();
 }
 for(const id of ['file','file2'])$(id).addEventListener('change',e=>{setPhoto(e.target.files[0]);e.target.value=''});
-$('clearPhoto').addEventListener('click',()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;$('photo').style.display='none';$('mannequin').style.display='';$('floor').style.display='';$('clearPhoto').hidden=true;$('autofit').disabled=true;Object.assign(st,{x:DEF.x,y:DEF.y,s:DEF.s,r:0});place();save();say('Back to the mannequin.')});
+$('clearPhoto').addEventListener('click',()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;$('photo').style.display='none';$('mannequin').style.display='';$('floor').style.display='';$('clearPhoto').hidden=true;$('autofit').disabled=true;Object.assign(st,{x:DEF.x,y:DEF.y,s:DEF.s,r:0});place();save();say('mMannequin')});
 const fig=$('fig');
 fig.addEventListener('dragover',e=>{e.preventDefault();fig.classList.add('over')});
 fig.addEventListener('dragleave',()=>fig.classList.remove('over'));
@@ -410,15 +484,31 @@ fig.addEventListener('drop',e=>{e.preventDefault();fig.classList.remove('over');
 
 /* looks */
 function renderLooks(){
-  $('looks').innerHTML=looks.length?looks.map((l,i)=>`<div class="look"><button data-i="${i}" aria-label="Wear look ${i+1}">${thumb(l,'-190 -100 380 620')}<b>${SIL[l.sil].n} · ${COL[l.color].n}</b><small>${NECK[l.neck]}${l.veil!=='none'?', '+VEIL[l.veil].toLowerCase()+' veil':''}</small></button>${l.ex?'<span class="tag">Example</span>':''}<button class="del" data-del="${i}" aria-label="Remove look ${i+1}">×</button></div>`).join(''):'<p class="empty">No saved looks yet. Dress the mirror, then press “Save this look”.</p>';
+  $('looks').innerHTML=looks.length?looks.map((l,i)=>`<div class="look"><button data-i="${i}" aria-label="${T.wear(i+1)}">${thumb(l,'-190 -100 380 620')}<b>${T.sil[l.sil]} · ${T.col[l.color]}</b><small>${T.neck[l.neck]}${l.veil!=='none'?', '+T.veilOf(T.veils[l.veil]):''}</small></button>${l.ex?`<span class="tag">${T.example}</span>`:''}<button class="del" data-del="${i}" aria-label="${T.remove(i+1)}">×</button></div>`).join(''):`<p class="empty">${T.empty}</p>`;
 }
 $('looks').addEventListener('click',ev=>{
   const d=ev.target.closest('[data-del]');if(d){looks.splice(+d.dataset.del,1);renderLooks();save();return}
   const b=ev.target.closest('[data-i]');if(!b)return;const l=looks[+b.dataset.i];
-  for(const k of ['sil','neck','color','sleeves','veil','train','lace','sash'])st[k]=l[k];draw();say('Look restored.');
+  for(const k of ['sil','neck','color','sleeves','veil','train','lace','sash'])st[k]=l[k];draw();say('mRestored');
 });
-$('save').addEventListener('click',()=>{const{x,y,s,r,...c}=st;looks.unshift(c);renderLooks();save();say('Saved. Compare it with your other looks below.')});
-$('copy').addEventListener('click',async()=>{const t=desc(st)+'.';try{await navigator.clipboard.writeText(t);say('Copied: '+t)}catch(_){say(t)}});
+$('save').addEventListener('click',()=>{const{x,y,s,r,...c}=st;looks.unshift(c);renderLooks();save();say('mSaved')});
+$('copy').addEventListener('click',async()=>{const c={...st};try{await navigator.clipboard.writeText(T.desc(c)+'.');say('mCopied',c)}catch(_){say('plain',c)}});
+
+/* language: ?lang= wins, then the last choice, then the browser's own. The landing page shares the same saved choice */
+function setLang(l){
+  T=LANG[l];document.documentElement.lang=l;document.title=T.title;
+  for(const e of document.querySelectorAll('[data-l]'))e.textContent=T[e.dataset.l];
+  for(const e of document.querySelectorAll('[data-la]'))e.setAttribute('aria-label',T[e.dataset.la]);
+  $('compare').textContent=$('compare').getAttribute('aria-pressed')==='true'?T.show:T.hide;
+  for(const b of $('langs').children)b.dataset.lang===l?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');
+  options();tabs();if(msg)say(msg[0],...msg[1]);
+  if(ready){draw();renderLooks()}
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const l=b.dataset.lang;setLang(l);
+  try{localStorage.setItem('wdfr-lang',l)}catch(_){}
+  try{if(new URLSearchParams(location.search).has('lang'))history.replaceState(null,'','?lang='+l)}catch(_){}});
+let kept=null;try{kept=localStorage.getItem('wdfr-lang')}catch(_){}
+setLang([new URLSearchParams(location.search).get('lang'),kept,(navigator.language||'').slice(0,2)].find(l=>Object.hasOwn(LANG,l))||'en');
 
 function start(data){
   let cur=data&&data.st,lk=data&&data.looks;
@@ -427,7 +517,7 @@ function start(data){
   looks=Array.isArray(lk)?lk.filter(l=>SIL[l.sil]&&COL[l.color]&&NECK[l.neck]):[
     {sil:'ball',neck:'off',color:'white',sleeves:'none',veil:'cath',train:110,lace:false,sash:false,ex:true},
     {sil:'mermaid',neck:'vneck',color:'champagne',sleeves:'long',veil:'none',train:60,lace:true,sash:true,ex:true}];
-  draw();renderLooks();setStage('start');
+  ready=true;draw();renderLooks();setStage('start');
   window.claude?.hot?.snapshot?.(()=>({st,looks}));
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

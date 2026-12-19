@@ -35,7 +35,7 @@ Pushing to `main` publishes both through GitHub Pages.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page in English, Kazakh and Russian. Link to a language with `?lang=en`, `?lang=kk` or `?lang=ru` |
+| `index.html` | Landing page. Both pages are in English, Kazakh and Russian: link to a language with `?lang=en`, `?lang=kk` or `?lang=ru` |
 | `app/index.html` | The app: page, styles and code |
 | `gowns.js` | Gown drawings for the landing page, generated from the app |
 | `tools/sync_gowns.py` | Regenerates `gowns.js`. Run it after changing a gown in the app |
