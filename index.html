@@ -6,6 +6,10 @@
 <title>Bridal Fitting Room</title>
 <meta name="description" content="Design a wedding dress and see it on your own photo. Free, no account, and your photo never leaves your browser.">
 <link rel="canonical" href="https://eldar0904.github.io/bridal-fitting-room/">
+<link rel="alternate" hreflang="x-default" href="https://eldar0904.github.io/bridal-fitting-room/">
+<link rel="alternate" hreflang="en" href="https://eldar0904.github.io/bridal-fitting-room/?lang=en">
+<link rel="alternate" hreflang="kk" href="https://eldar0904.github.io/bridal-fitting-room/?lang=kk">
+<link rel="alternate" hreflang="ru" href="https://eldar0904.github.io/bridal-fitting-room/?lang=ru">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bridal Fitting Room">
 <meta property="og:description" content="Design a wedding dress and see it on your own photo. Free, no account needed.">
@@ -16,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 30V14a11 11 0 0 1 22 0v16z' fill='%23f7e6e3' stroke='%23b78a4c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, tender and elegant, the same room as the app
    IDEA the three-way mirror of a bridal boutique
@@ -43,10 +47,16 @@ svg{display:block}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
 
+/* Jost has no Kazakh letters */
+:lang(kk) body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
+.langs{display:flex;flex:none;gap:2px}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:999px;font:500 14px/1 Montserrat,system-ui,sans-serif;text-decoration:none;color:var(--soft)}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current]{color:var(--rose);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 header{background:var(--alc);padding:14px max(5vw,20px)}
-header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .in{display:flex;align-items:center;gap:16px}
 .brand{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;text-decoration:none}
-nav{display:flex;align-items:center;gap:4px 24px}
+nav{display:flex;align-items:center;gap:4px 22px;margin-left:auto}
 nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
 nav .btn{min-height:44px;padding:0 20px;white-space:nowrap}
@@ -75,7 +85,7 @@ nav .btn{min-height:44px;padding:0 20px;white-space:nowrap}
 .shape{display:grid;grid-template-rows:auto auto 1fr;gap:4px;text-decoration:none;align-content:start}
 .shape svg{width:100%;height:auto;transition:transform .25s}
 .shape:hover svg{transform:translateY(-6px)}
-.shape h3{font-size:24px;border-top:1px solid var(--line);padding-top:12px}
+.shape h3{font-size:24px;overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:12px}
 .shape p{font-size:15px;line-height:1.45;color:var(--soft)}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
@@ -96,8 +106,14 @@ details p{padding:0 0 20px;max-width:68ch;color:var(--soft)}
 footer{padding:26px max(5vw,20px);font-size:15px;color:var(--soft)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(max-width:900px){.row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
+@media(max-width:1060px){nav a:not(.btn){display:none}}
 @media(max-width:680px){
-nav a:not(.btn){display:none}
+nav{display:none}
+.langs{margin-left:auto}
+.sw{padding:4px 6px}
+.sw span{display:none}
+.sw i{width:32px;height:32px}
+.btn{text-align:center;line-height:1.25;padding-block:8px}
 .mirrors{position:relative;left:50%;transform:translateX(-50%)}
 .steps{grid-template-columns:minmax(0,1fr);gap:26px}
 .steps li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 18px;align-items:center}
@@ -117,60 +133,61 @@ nav a:not(.btn){display:none}
 
 <header><div class="in">
   <a class="brand" href="./">Bridal Fitting Room</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#shapes">Dress shapes</a><a href="#questions">Questions</a><a class="btn" href="app/">Open the app</a></nav>
+  <nav aria-label="Main"><a href="#how" data-t="nHow">How it works</a><a href="#shapes" data-t="nShapes">Dress shapes</a><a href="#questions" data-t="nQ">Questions</a><a class="btn" href="app/" data-t="open">Open the app</a></nav>
+  <div class="langs" id="langs" role="group" aria-label="Language"><a href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a><a href="?lang=kk" lang="kk" hreflang="kk" aria-label="Қазақша">ҚАЗ</a><a href="?lang=ru" lang="ru" hreflang="ru" aria-label="Русский">РУС</a></div>
 </div></header>
 
 <main>
 <section class="hero" aria-labelledby="t">
   <div class="copy">
-    <h1 id="t">See the dress on you first</h1>
-    <p>Design a wedding dress, add a full-length photo, and see it on your own body before you book a fitting.</p>
+    <h1 id="t" data-t="h1">See the dress on you first</h1>
+    <p data-t="lead">Design a wedding dress, add a full-length photo, and see it on your own body before you book a fitting.</p>
   </div>
   <div class="mirrors" id="mirrors"></div>
   <div class="tray">
     <p class="look" id="look" aria-live="polite"></p>
-    <div class="sws" id="sws" role="group" aria-label="Fabric colour"></div>
-    <a class="btn" href="app/" id="try">Try this gown on your photo</a>
-    <p class="soft">Free, with no account. Your photo stays in your browser.</p>
+    <div class="sws" id="sws" role="group" aria-label="Fabric colour" data-ta="fab"></div>
+    <a class="btn" href="app/" id="try" data-t="try">Try this gown on your photo</a>
+    <p class="soft" data-t="free">Free, with no account. Your photo stays in your browser.</p>
   </div>
 </section>
 
 <section class="band" id="how"><div class="in">
-  <h2>How it works</h2>
+  <h2 data-t="how">How it works</h2>
   <ol class="steps">
-    <li><svg id="s1" viewBox="60 90 480 600" role="img" aria-label="A person in everyday clothes facing the camera"></svg><div><h3>Add a photo</h3><p class="soft">Stand facing the camera, head to feet in the frame, with your arms slightly away from your body.</p></div></li>
-    <li><svg id="s2" viewBox="60 90 480 600" role="img" aria-label="Points marked on the shoulders, hips and feet"></svg><div><h3>It finds your fit</h3><p class="soft">Your shoulders, hips and feet are found for you, and the gown is moved and sized to match. You can drag it to adjust.</p></div></li>
-    <li><svg id="s3" viewBox="60 90 480 600" role="img" aria-label="The same person wearing a finished gown and veil"></svg><div><h3>Style the gown</h3><p class="soft">Change the neckline, fabric, sleeves, veil and train. Save the looks you like and compare them.</p></div></li>
+    <li><svg id="s1" viewBox="60 90 480 600" role="img" aria-label="A person in everyday clothes facing the camera" data-ta="i1"></svg><div><h3 data-t="s1h">Add a photo</h3><p class="soft" data-t="s1p">Stand facing the camera, head to feet in the frame, with your arms slightly away from your body.</p></div></li>
+    <li><svg id="s2" viewBox="60 90 480 600" role="img" aria-label="Points marked on the shoulders, hips and feet" data-ta="i2"></svg><div><h3 data-t="s2h">It finds your fit</h3><p class="soft" data-t="s2p">Your shoulders, hips and feet are found for you, and the gown is moved and sized to match. You can drag it to adjust.</p></div></li>
+    <li><svg id="s3" viewBox="60 90 480 600" role="img" aria-label="The same person wearing a finished gown and veil" data-ta="i3"></svg><div><h3 data-t="s3h">Style the gown</h3><p class="soft" data-t="s3p">Change the neckline, fabric, sleeves, veil and train. Save the looks you like and compare them.</p></div></li>
   </ol>
 </div></section>
 
 <section class="band shapes" id="shapes"><div class="in">
-  <h2>Start with a shape</h2>
+  <h2 data-t="shapes">Start with a shape</h2>
   <div class="row" id="row"></div>
 </div></section>
 
 <section class="band" id="questions"><div class="in">
   <div class="two">
-    <div><h2>What it helps with</h2><p>Working out which shapes, necklines and veils you want to try before you visit a shop.</p><p>You can also copy a written description of a look, to send to a friend or bring to an appointment.</p></div>
-    <div><h2>What it can’t tell you</h2><p>The gowns are illustrations, not dresses from a shop. They don’t drape or follow your pose.</p><p>It doesn’t predict your size or how a real dress will fit. You still need a fitting for that.</p></div>
+    <div><h2 data-t="hlp">What it helps with</h2><p data-t="hlp1">Working out which shapes, necklines and veils you want to try before you visit a shop.</p><p data-t="hlp2">You can also copy a written description of a look, to send to a friend or bring to an appointment.</p></div>
+    <div><h2 data-t="lim">What it can’t tell you</h2><p data-t="lim1">The gowns are illustrations, not dresses from a shop. They don’t drape or follow your pose.</p><p data-t="lim2">It doesn’t predict your size or how a real dress will fit. You still need a fitting for that.</p></div>
   </div>
   <div class="faq">
-    <h2>Questions</h2>
-    <details open><summary>Where does my photo go?</summary><p>Nowhere. The photo is opened and measured inside your browser and is never uploaded. The page does download fonts from Google and the body detection software from a public library called jsDelivr.</p></details>
-    <details><summary>Does it work on a phone?</summary><p>There is a phone layout: the mirror stays on screen and the options sit in a panel along the bottom. You can pinch the gown to resize it. This is an early version, so some phones may behave differently.</p></details>
-    <details><summary>What if it doesn’t find me in the photo?</summary><p>Use “Fit by tapping”: tap one shoulder, the other shoulder, then the floor between your feet. The gown is fitted from those three points. A clear photo with your feet visible works best.</p></details>
-    <details><summary>Can I try it without a photo?</summary><p>Yes. Choose “Try the mannequin first” when the app opens.</p></details>
-    <details><summary>Are my saved looks kept?</summary><p>They are kept in the browser you used, on that device. Clearing your browser data removes them.</p></details>
+    <h2 data-t="faq">Questions</h2>
+    <details open><summary data-t="q1">Where does my photo go?</summary><p data-t="a1">Nowhere. The photo is opened and measured inside your browser and is never uploaded. The page does download fonts from Google and the body detection software from a public library called jsDelivr.</p></details>
+    <details><summary data-t="q2">Does it work on a phone?</summary><p data-t="a2">There is a phone layout: the mirror stays on screen and the options sit in a panel along the bottom. You can pinch the gown to resize it. This is an early version, so some phones may behave differently.</p></details>
+    <details><summary data-t="q3">What if it doesn’t find me in the photo?</summary><p data-t="a3">Use “Fit by tapping”: tap one shoulder, the other shoulder, then the floor between your feet. The gown is fitted from those three points. A clear photo with your feet visible works best.</p></details>
+    <details><summary data-t="q4">Can I try it without a photo?</summary><p data-t="a4">Yes. Choose “Try the mannequin first” when the app opens.</p></details>
+    <details><summary data-t="q5">Are my saved looks kept?</summary><p data-t="a5">They are kept in the browser you used, on that device. Clearing your browser data removes them.</p></details>
   </div>
 </div></section>
 
 <section class="band end"><div class="in">
-  <h2>Ready to step up to the mirror?</h2>
-  <a class="btn" href="app/">Open the fitting room</a>
+  <h2 data-t="end">Ready to step up to the mirror?</h2>
+  <a class="btn" href="app/" data-t="openRoom">Open the fitting room</a>
 </div></section>
 </main>
 
-<footer><div class="in"><span>Bridal Fitting Room is a working prototype.</span><a href="https://github.com/Eldar0904/bridal-fitting-room">Source code on GitHub</a></div></footer>
+<footer><div class="in"><span data-t="foot">Bridal Fitting Room is a working prototype.</span><a href="https://github.com/Eldar0904/bridal-fitting-room" data-t="src">Source code on GitHub</a></div></footer>
 
 <script src="gowns.js"></script>
 <script>
@@ -183,14 +200,69 @@ const mirror=c=>`<svg viewBox="28 10 544 790" aria-hidden="true"><path d="${A}" 
 
 const base={sleeves:'none',veil:'none',train:40,lace:false,sash:false};
 let set=[{...base,sil:'ball',neck:'off',color:'blush'},{...base,sil:'aline',neck:'sweet',color:'ivory',veil:'chapel',lace:true},{...base,sil:'mermaid',neck:'vneck',color:'champagne',sleeves:'long',lace:true}];
-const name=c=>`${COL[c.color].n} ${SIL[c.sil].n.replace(/^(?!A-)./,m=>m.toLowerCase())}, ${c.neck==='vneck'?'V-neckline':NECK[c.neck].toLowerCase()+' neckline'}`;
+const EN={
+  title:document.title,desc:document.querySelector('meta[name=description]').content,front:'Bring forward',
+  sil:Object.fromEntries(Object.entries(SIL).map(([k,v])=>[k,v.n])),col:Object.fromEntries(Object.entries(COL).map(([k,v])=>[k,v.n])),
+  txt:{ball:'Fitted bodice, then a full skirt from the waist.',aline:'Widens gradually from the waist to the hem.',mermaid:'Close through the hips, flaring at the knee.',sheath:'A narrow, straight line from top to hem.',empire:'The waist sits high, just under the bust.',tea:'A full skirt that ends at mid-calf.'},
+  name:c=>`${COL[c.color].n} ${SIL[c.sil].n.replace(/^(?!A-)./,m=>m.toLowerCase())}, ${c.neck==='vneck'?'V-neckline':NECK[c.neck].toLowerCase()+' neckline'}`
+};
+for(const e of document.querySelectorAll('[data-t]'))EN[e.dataset.t]=e.textContent;
+for(const e of document.querySelectorAll('[data-ta]'))EN[e.dataset.ta]=e.getAttribute('aria-label');
+const listed=(L,c)=>`${L.sil[c.sil]}, ${L.col[c.color].toLowerCase()}, ${L.neck[c.neck]}`;
+const KK={
+  title:'Bridal Fitting Room — үйлену көйлегін онлайн киіп көру',desc:'Үйлену көйлегін құрастырып, өз фотоңыздан көріңіз. Тегін, тіркелусіз, фотоңыз браузеріңізден шықпайды.',front:'Алға шығару',
+  nHow:'Қалай жұмыс істейді',nShapes:'Көйлек пішіндері',nQ:'Сұрақтар',open:'Қолданбаны ашу',
+  h1:'Көйлекті алдымен өз бойыңыздан көріңіз',lead:'Үйлену көйлегін құрастырып, толық бойыңыз түскен фото қосыңыз. Салонға бармай тұрып, оның өзіңізде қалай көрінетінін біліңіз.',
+  try:'Осы көйлекті фотомнан көру',free:'Тегін, тіркелу қажет емес. Фотоңыз браузеріңізден шықпайды. Қолданбаның өзі әзірге ағылшын тілінде.',fab:'Мата түсі',
+  how:'Қалай жұмыс істейді',i1:'Күнделікті киімдегі адам камераға қарап тұр',i2:'Иықта, жамбаста және аяқта белгіленген нүктелер',i3:'Сол адам дайын көйлек пен фата киіп тұр',
+  s1h:'Фото қосыңыз',s1p:'Камераға қарап тұрыңыз. Басыңыздан аяғыңызға дейін кадрға сыйсын, қолыңызды денеңізден сәл алшақ ұстаңыз.',
+  s2h:'Көйлек бойыңызға келтіріледі',s2p:'Иығыңыз, жамбасыңыз және аяғыңыз автоматты түрде анықталады, көйлектің орны мен өлшемі соған қарай реттеледі. Оны қолмен жылжытып түзетуге болады.',
+  s3h:'Көйлекті безендіріңіз',s3p:'Мойын ойындысын, мата түсін, жеңін, фатасын және шлейфін өзгертіңіз. Ұнаған нұсқаларды сақтап, салыстырыңыз.',
+  shapes:'Пішіннен бастаңыз',hlp:'Неге көмектеседі',hlp1:'Салонға бармас бұрын қандай пішінді, мойын ойындысын және фатаны киіп көргіңіз келетінін анықтауға.',hlp2:'Таңдаған көйлектің сипаттамасын көшіріп, құрбыңызға жіберуге немесе салонға ала баруға болады.',
+  lim:'Нені көрсете алмайды',lim1:'Көйлектер — дүкендегі нақты киім емес, сурет. Олар матадай төгілмейді және дене қалпыңызға қарай өзгермейді.',lim2:'Қолданба өлшеміңізді де, нақты көйлектің қалай отыратынын да болжамайды. Ол үшін бәрібір салонда киіп көру керек.',
+  faq:'Сұрақтар',q1:'Фотом қайда жіберіледі?',a1:'Ешқайда. Фото браузеріңіздің ішінде ашылып, сонда өңделеді, ешқайда жүктелмейді. Бет қаріптерді Google-ден, ал денені анықтайтын бағдарламаны jsDelivr ашық кітапханасынан жүктейді.',
+  q2:'Телефонда жұмыс істей ме?',a2:'Телефонға арналған нұсқасы бар: айна экранда тұрады, ал баптаулар төменгі панельде орналасқан. Көйлек өлшемін екі саусақпен өзгертуге болады. Бұл — алғашқы нұсқа, сондықтан кейбір телефондарда басқаша жұмыс істеуі мүмкін.',
+  q3:'Фотодан мені таппаса ше?',a3:'«Fit by tapping» түймесін басыңыз: бір иықты, екінші иықты, содан кейін екі аяқтың арасындағы еденді түртіңіз. Көйлек осы үш нүкте бойынша келтіріледі. Аяғыңыз көрінетін анық фото ең жақсы нәтиже береді.',
+  q4:'Фотосыз көруге бола ма?',a4:'Иә. Қолданба ашылғанда «Try the mannequin first» дегенді таңдаңыз.',q5:'Сақтаған көйлектерім жоғалмай ма?',a5:'Олар сіз пайдаланған құрылғыдағы браузерде сақталады. Браузер деректерін тазаласаңыз, өшіп кетеді.',
+  end:'Айна алдына келуге дайынсыз ба?',openRoom:'Киіп көру бөлмесін ашу',foot:'Bridal Fitting Room — жұмыс істейтін прототип.',src:'GitHub-тағы бастапқы код',
+  sil:{ball:'Бал көйлегі',aline:'А-силуэт',mermaid:'Су перісі',sheath:'Тік көйлек',empire:'Ампир',tea:'Миди'},
+  col:{white:'Ақ',ivory:'Піл сүйегі түсті',champagne:'Шампан түсті',blush:'Ақшыл қызғылт',mist:'Күміс түсті',noir:'Түнгі көк'},
+  neck:{sweet:'жүрек пішінді ойынды',vneck:'V-тәрізді ойынды',off:'ашық иық',bateau:'қайық пішінді ойынды'},
+  txt:{ball:'Үсті денеге қонымды, етегі белден бастап кең.',aline:'Белден етекке қарай біртіндеп кеңейеді.',mermaid:'Жамбасқа дейін қонымды, тізеден төмен кеңейеді.',sheath:'Жоғарыдан етекке дейін тік әрі тар.',empire:'Белі жоғары, кеуденің дәл астында.',tea:'Етегі кең, балтырдың ортасына дейін.'},
+  name:c=>listed(KK,c)
+};
+const RU={
+  title:'Bridal Fitting Room — онлайн-примерка свадебных платьев',desc:'Создайте свадебное платье и посмотрите на него на своём фото. Бесплатно, без регистрации, фото не покидает ваш браузер.',front:'Показать в центре',
+  nHow:'Как это работает',nShapes:'Силуэты',nQ:'Вопросы',open:'Открыть приложение',
+  h1:'Сначала посмотрите платье на себе',lead:'Создайте свадебное платье, добавьте фото в полный рост и посмотрите, как оно выглядит на вас, ещё до записи на примерку.',
+  try:'Примерить это платье на фото',free:'Бесплатно и без регистрации. Фото не покидает ваш браузер. Само приложение пока на английском языке.',fab:'Цвет ткани',
+  how:'Как это работает',i1:'Человек в повседневной одежде стоит лицом к камере',i2:'Точки на плечах, бёдрах и ступнях',i3:'Тот же человек в готовом платье и фате',
+  s1h:'Добавьте фото',s1p:'Встаньте лицом к камере, чтобы в кадр вошли и голова, и ступни. Руки держите чуть в стороне от тела.',
+  s2h:'Платье подгонится само',s2p:'Приложение находит плечи, бёдра и ступни и подбирает положение и размер платья. Его можно поправить вручную.',
+  s3h:'Выберите детали',s3p:'Меняйте вырез, цвет ткани, рукава, фату и шлейф. Сохраняйте понравившиеся варианты и сравнивайте их.',
+  shapes:'Начните с силуэта',hlp:'С чем это поможет',hlp1:'Понять, какие силуэты, вырезы и фаты вы хотите примерить, ещё до похода в салон.',hlp2:'Описание платья можно скопировать, чтобы отправить подруге или взять с собой на примерку.',
+  lim:'Чего приложение не покажет',lim1:'Платья здесь нарисованы, это не модели из салона. Ткань не ложится складками и не повторяет вашу позу.',lim2:'Приложение не определяет ваш размер и не показывает, как сядет настоящее платье. Для этого всё равно нужна примерка.',
+  faq:'Вопросы',q1:'Куда попадает моё фото?',a1:'Никуда. Фото открывается и обрабатывается в вашем браузере и никуда не загружается. Страница скачивает только шрифты Google и программу распознавания тела из открытой библиотеки jsDelivr.',
+  q2:'Работает ли это на телефоне?',a2:'Есть версия для телефона: зеркало остаётся на экране, а настройки находятся на панели внизу. Размер платья можно менять двумя пальцами. Это ранняя версия, поэтому на некоторых телефонах возможны отличия.',
+  q3:'Что делать, если меня не нашли на фото?',a3:'Нажмите «Fit by tapping» и коснитесь одного плеча, второго плеча, а затем пола между ступнями. Платье подгонится по этим трём точкам. Лучше всего подходит чёткое фото, на котором видны ступни.',
+  q4:'Можно попробовать без фото?',a4:'Да. Когда приложение откроется, выберите «Try the mannequin first».',q5:'Сохранятся ли мои варианты?',a5:'Они хранятся в браузере на том устройстве, где вы их создали. Если очистить данные браузера, они удалятся.',
+  end:'Готовы подойти к зеркалу?',openRoom:'Открыть примерочную',foot:'Bridal Fitting Room — рабочий прототип.',src:'Исходный код на GitHub',
+  sil:{ball:'Бальное',aline:'А-силуэт',mermaid:'Русалка',sheath:'Прямое',empire:'Ампир',tea:'Миди'},
+  col:{white:'Белый',ivory:'Айвори',champagne:'Шампань',blush:'Пудровый',mist:'Серебристый',noir:'Тёмно-синий'},
+  neck:{sweet:'вырез «сердечко»',vneck:'V-образный вырез',off:'открытые плечи',bateau:'вырез «лодочка»'},
+  txt:{ball:'Облегающий верх и пышная юбка от талии.',aline:'Плавно расширяется от талии к подолу.',mermaid:'Облегает бёдра и расширяется от колен.',sheath:'Узкая прямая линия сверху донизу.',empire:'Завышенная талия, сразу под грудью.',tea:'Пышная юбка до середины икры.'},
+  name:c=>listed(RU,c)
+};
+const LANG={en:EN,kk:KK,ru:RU};
+let T=EN;
+const name=c=>T.name(c);
 
 function draw(){
-  $('mirrors').innerHTML=set.map((c,i)=>i===1?`<div class="mirror mid" role="img" aria-label="${name(c)}">${mirror(c)}</div>`:`<button class="mirror" data-i="${i}" aria-label="Bring forward: ${name(c)}">${mirror(c)}</button>`).join('');
+  $('mirrors').innerHTML=set.map((c,i)=>i===1?`<div class="mirror mid" role="img" aria-label="${name(c)}">${mirror(c)}</div>`:`<button class="mirror" data-i="${i}" aria-label="${T.front}: ${name(c)}">${mirror(c)}</button>`).join('');
   $('look').textContent=name(set[1]);
   for(const b of $('sws').children)b.setAttribute('aria-pressed',b.dataset.c===set[1].color);
 }
-$('sws').innerHTML=Object.entries(COL).map(([k,v])=>`<button class="sw" data-c="${k}"><i style="background:${v.h}"></i>${v.n}</button>`).join('');
+const swatches=()=>{$('sws').innerHTML=Object.entries(COL).map(([k,v])=>`<button class="sw" data-c="${k}" aria-label="${T.col[k]}"><i style="background:${v.h}"></i><span>${T.col[k]}</span></button>`).join('')};
 $('sws').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;set[1]={...set[1],color:b.dataset.c};draw()});
 $('mirrors').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;[set[1],set[i]]=[set[i],set[1]];draw();$('mirrors').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
 
@@ -198,8 +270,7 @@ $('mirrors').addEventListener('click',e=>{const b=e.target.closest('[data-i]');i
 const carry=c=>{try{localStorage.setItem('wdfr-cur',JSON.stringify({...DEF,...c}))}catch(_){}};
 $('try').addEventListener('click',()=>carry(set[1]));
 
-const TXT={ball:'Fitted bodice, then a full skirt from the waist.',aline:'Widens gradually from the waist to the hem.',mermaid:'Close through the hips, flaring at the knee.',sheath:'A narrow, straight line from top to hem.',empire:'The waist sits high, just under the bust.',tea:'A full skirt that ends at mid-calf.'};
-$('row').innerHTML=Object.entries(SIL).map(([k,v])=>`<a class="shape" href="app/" data-s="${k}"><svg viewBox="-180 0 360 470" aria-hidden="true">${dress({...base,sil:k,neck:'sweet',color:'ivory',train:k==='tea'?0:30,lace:true},'r'+k)}</svg><h3>${v.n}</h3><p>${TXT[k]}</p></a>`).join('');
+const shapes=()=>{$('row').innerHTML=Object.entries(SIL).map(([k,v])=>`<a class="shape" href="app/" data-s="${k}"><svg viewBox="-180 0 360 470" aria-hidden="true">${dress({...base,sil:k,neck:'sweet',color:'ivory',train:k==='tea'?0:30,lace:true},'r'+k)}</svg><h3>${T.sil[k]}</h3><p>${T.txt[k]}</p></a>`).join('')};
 $('row').addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(a)carry({...base,sil:a.dataset.s,neck:'sweet',color:'ivory',lace:true})});
 
 const person=`<g transform="translate(300 232) scale(1.1)">${MANNEQUIN}<path d="M-36 130H36L31 396H7L0 180L-7 396H-31Z" fill="#4d4658"/><path d="M-32 394H-6V406H-38ZM32 394H6V406H38Z" fill="#2a1b21"/><path d="M-47 3Q-28 -5 -15 -8Q0 8 15 -8Q28 -5 47 3L58 48L44 52L38 140H-38L-44 52L-58 48Z" fill="#b9687f"/></g>`;
@@ -209,7 +280,19 @@ const fin={...base,sil:'aline',neck:'sweet',color:'ivory',veil:'finger',lace:tru
 $('s1').innerHTML=floor+person;
 $('s2').innerHTML=floor+person+`<g opacity=".45" transform="translate(300 232) scale(1.1)">${dress({...fin,veil:'none',sash:false},'s2')}</g>`+dots;
 $('s3').innerHTML=floor+worn(fin);
-draw();
+
+/* language: ?lang= wins, then the last choice, then the browser's own */
+function setLang(l){
+  T=LANG[l];document.documentElement.lang=l;document.title=T.title;document.querySelector('meta[name=description]').content=T.desc;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[e.dataset.t];
+  for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',T[e.dataset.ta]);
+  for(const a of $('langs').children)a.lang===l?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+  swatches();shapes();draw();
+}
+$('langs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  setLang(a.lang);history.replaceState(null,'','?lang='+a.lang+location.hash);try{localStorage.setItem('wdfr-lang',a.lang)}catch(_){}});
+let kept=null;try{kept=localStorage.getItem('wdfr-lang')}catch(_){}
+setLang([new URLSearchParams(location.search).get('lang'),kept,(navigator.language||'').slice(0,2)].find(l=>Object.hasOwn(LANG,l))||'en');
 }
 </script>
 </body>
