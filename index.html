@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bridal Fitting Room</title>
+<title>Bridal Atelier</title>
 <meta name="description" content="Design a wedding dress and see it on your own photo. Free, no account, and your photo never leaves your browser.">
 <link rel="canonical" href="https://eldar0904.github.io/bridal-fitting-room/">
 <link rel="alternate" hreflang="x-default" href="https://eldar0904.github.io/bridal-fitting-room/">
@@ -11,146 +11,91 @@
 <link rel="alternate" hreflang="kk" href="https://eldar0904.github.io/bridal-fitting-room/?lang=kk">
 <link rel="alternate" hreflang="ru" href="https://eldar0904.github.io/bridal-fitting-room/?lang=ru">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bridal Fitting Room">
+<meta property="og:title" content="Bridal Atelier">
 <meta property="og:description" content="Design a wedding dress and see it on your own photo. Free, no account needed.">
 <meta property="og:url" content="https://eldar0904.github.io/bridal-fitting-room/">
 <meta property="og:image" content="https://eldar0904.github.io/bridal-fitting-room/cover.png">
 <meta property="og:image:alt" content="Three wedding gowns in arched gold mirrors">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 30V14a11 11 0 0 1 22 0v16z' fill='%23f7e6e3' stroke='%23b78a4c' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion, tender and elegant, the same room as the app
-   IDEA the three-way mirror of a bridal boutique
-   PICTURE three live mirrors; step into one, change the fabric, take that gown to the app
-   COLOUR blush field, white, deep rose, antique gold; plum-black at night
-   TYPE Cormorant Garamond 600 + Jost
-   LAYOUT title across the top, mirrors beneath; phone crops the side mirrors */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#170f13);--ink:light-dark(#2a1b21,#f4e9ec);--soft:light-dark(#67535a,#c0abb2);--alc:light-dark(#f7e6e3,#24171d);--floor:light-dark(#ecd2cd,#33212a);--glass:light-dark(#fdf9f8,#46343c);--glass2:light-dark(#e6d1cd,#2c1f25);--rose:light-dark(#9b3553,#ec9ab0);--line:light-dark(#e2c8c3,#4a353d);--card:light-dark(#fff,#1f1419)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(48px,6vw,88px) max(5vw,20px)}
-.in{max-width:1160px;margin-inline:auto}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(42px,6.4vw,76px)}
-h2{font-size:clamp(34px,4.2vw,48px)}
-h3{font-size:28px}
-p{margin:0}
-a{color:inherit}
-svg{display:block}
-.soft{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--rose);color:var(--bg);font-weight:500;text-decoration:none}
-.btn:hover{background:color-mix(in srgb,var(--rose) 86%,var(--ink))}
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-button{font:inherit;color:inherit;cursor:pointer}
-
-/* Jost has no Kazakh letters */
-:lang(kk) body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
-.langs{display:flex;flex:none;gap:2px}
-.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:999px;font:500 14px/1 Montserrat,system-ui,sans-serif;text-decoration:none;color:var(--soft)}
-.langs a:hover{color:var(--ink)}
-.langs a[aria-current]{color:var(--rose);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-header{background:var(--alc);padding:14px max(5vw,20px)}
-header .in{display:flex;align-items:center;gap:16px}
-.brand{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif;text-decoration:none}
-nav{display:flex;align-items:center;gap:4px 22px;margin-left:auto}
-nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
-nav .btn{min-height:44px;padding:0 20px;white-space:nowrap}
-
-.hero{background:linear-gradient(var(--alc) 0 82%,var(--floor) 82%);padding:clamp(20px,3vw,40px) 0 0;text-align:center;overflow:clip}
-.hero .copy{padding-inline:20px;display:grid;gap:12px;justify-items:center}
-.hero .copy p{max-width:50ch;color:var(--soft)}
-.mirrors{display:flex;justify-content:center;align-items:end;gap:clamp(8px,2vw,28px);margin:clamp(18px,2.4vw,30px) auto 0;width:max-content;max-width:none}
-.mirror{flex:none;padding:0;border:0;background:none;width:clamp(150px,20vw,240px)}
-.mirror.mid{width:clamp(250px,29vw,350px)}
-.mirror svg{width:100%;height:auto}
-.mirror:not(.mid):hover{filter:brightness(1.03)}
-.tray{background:var(--floor);padding:20px 20px 34px;display:grid;gap:14px;justify-items:center}
-.look{font-size:17px}
-.sws{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.sw{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
-.sw i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line)}
-.sw[aria-pressed=true]{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
-
-.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
-.steps svg{width:100%;height:auto;border-radius:14px;background:var(--alc)}
-.steps h3{margin:18px 0 6px}
-
-.shapes{background:var(--alc)}
-.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 20px;margin-top:30px}
-.shape{display:grid;grid-template-rows:auto auto 1fr;gap:4px;text-decoration:none;align-content:start}
-.shape svg{width:100%;height:auto;transition:transform .25s}
-.shape:hover svg{transform:translateY(-6px)}
-.shape h3{font-size:24px;overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:12px}
-.shape p{font-size:15px;line-height:1.45;color:var(--soft)}
-
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-.two h2{margin-bottom:16px}
-.two p+p{margin-top:12px}
-.faq{margin-top:clamp(44px,6vw,80px)}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:16px 0;font-weight:500;font-size:18px}
-details p{padding:0 0 20px;max-width:68ch;color:var(--soft)}
-.faq h2{margin-bottom:20px}
-
-.end{background:#5d1f34;color:#fff;text-align:center}
-.end .in{display:grid;gap:18px;justify-items:center}
-.end .btn{background:#fff;color:#5d1f34}
-.end .btn:hover{background:#f7e6e3}
-.end :focus-visible{outline-color:#fff}
-footer{padding:26px max(5vw,20px);font-size:15px;color:var(--soft)}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-@media(max-width:900px){.row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
-@media(max-width:1060px){nav a:not(.btn){display:none}}
-@media(max-width:680px){
-nav{display:none}
-.langs{margin-left:auto}
-.sw{padding:4px 6px}
-.sw span{display:none}
-.sw i{width:32px;height:32px}
-.btn{text-align:center;line-height:1.25;padding-block:8px}
-.mirrors{position:relative;left:50%;transform:translateX(-50%)}
-.steps{grid-template-columns:minmax(0,1fr);gap:26px}
-.steps li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 18px;align-items:center}
-.steps h3{margin:0 0 4px}
-.two{grid-template-columns:minmax(0,1fr)}
-.row{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shape svg{transition:none}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="gl" x2="1" y2="1"><stop stop-color="var(--glass)"/><stop offset="1" stop-color="var(--glass2)"/></linearGradient>
-  <linearGradient id="fr" x2="1" y2="1"><stop stop-color="#e8cf98"/><stop offset=".5" stop-color="#b78a4c"/><stop offset="1" stop-color="#8a6431"/></linearGradient>
-  <clipPath id="ar"><path d="M40 790V300A260 260 0 0 1 560 300V790Z"/></clipPath>
+<meta name="twitter:card" content="summary_large_image"><style>*{box-sizing:border-box;min-width:0}
+:root{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.55 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input{color:inherit;font:inherit}button,summary{cursor:pointer}button{border:0;background:transparent}
+a:hover,button:hover{filter:brightness(.9);text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.06;font-weight:var(--weight,400);letter-spacing:-.036em}
+h1{font-size:clamp(48px,5.35vw,82px)}h2{font-size:clamp(34px,3.3vw,50px);margin-bottom:18px}h3{font-size:26px;letter-spacing:-.02em;margin-bottom:10px}
+.in{width:min(1200px,90%);margin:auto}.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;border-radius:60px;padding:13px 26px;min-height:52px;font-weight:600;font-size:16px;background:var(--accent);color:white}
+.btn:not(.o):after{content:'→';font-size:22px;font-weight:400;line-height:1}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}.btn{transition:transform .2s}
+.nav,.links,.lng,.logo,.acts,footer .in{display:flex;align-items:center;gap:18px}.nav,footer .in{justify-content:space-between}.nav{min-height:86px}
+.logo{font:var(--weight,700) 29px Georgia,serif;gap:8px;letter-spacing:-.04em;white-space:nowrap}.logo:hover{text-decoration:none}
+.links{gap:clamp(15px,2.4vw,36px);font-size:16px;font-weight:500}
+.lng{gap:0}.lng button{border-radius:30px;min-height:42px;padding:0 13px;font-size:14px;font-weight:600}
+.lng [aria-pressed=true],.lng [aria-current=true]{background:var(--tint);color:var(--ink)}
+.acts{flex-wrap:wrap;gap:12px}.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;margin:22px 0 28px;max-width:48ch}
+.eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.15em;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:20px}
+section{padding-block:clamp(54px,5.6vw,86px)}.sub{max-width:66ch;font-size:18px}
+.steps,.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:0;list-style:none;margin:38px 0 0}
+.steps>*{counter-increment:step}.steps>*:before{content:counter(step,decimal-leading-zero);display:block;color:var(--accent);font:italic 38px Georgia,serif;margin-bottom:16px}
+details{border-bottom:1px solid var(--line);padding:18px 0}details p{max-width:72ch;margin:12px 35px 0 0}summary{display:flex;justify-content:space-between;gap:20px;align-items:center;list-style:none;font-size:19px;font-weight:600}summary:after{content:'+';font:26px Arial}details[open] summary:after{content:'−'}
+footer{padding:26px 0;font-size:14px}.end,.cta{text-align:center}.cta .btn,.end .btn{margin-top:22px}
+@media(max-width:900px){.nav{min-height:72px}.links{display:none}.steps,.tips{gap:20px}.logo{font-size:25px}footer .in{flex-wrap:wrap}}
+@media(max-width:700px){.steps,.tips{grid-template-columns:1fr}.nav{gap:6px}.steps>*:before{margin-bottom:7px;font-size:29px}h1{font-size:clamp(40px,10.6vw,57px)}.lead{margin:16px 0 22px}.lng button{padding:0 9px}.btn{padding:12px 18px;gap:10px}.logo{font-size:23px;gap:4px}.logo svg{width:34px}.eyebrow{font-size:11px;margin-bottom:14px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--ink:#222327;--bg:white;--accent:#304bb3;--line:#dfdfdf;--tint:#eff2fc}
+.nav{min-height:80px}.logo{font:30px Georgia,serif;gap:6px}.logo svg{color:var(--accent)}
+.btn{border-radius:8px}.links .btn{display:none}
+.langs{display:flex;font-size:13px;letter-spacing:.04em;font-weight:600}
+.langs a{padding:9px 12px;border-radius:8px}.langs [aria-current]{color:var(--accent);background:var(--tint)}
+.hero{padding:0;display:grid;grid-template-columns:44% 56%;align-items:center;max-width:1750px;margin:auto;background:#faf9f6}
+.copy{padding:65px 7% 65px clamp(42px,6vw,110px)}
+h1{font-size:clamp(48px,4.7vw,80px);letter-spacing:-.05em}
+.eyebrow{color:var(--accent)}.eyebrow:before{content:'✧';font-size:24px;line-height:1}
+.lead{font-size:19px;color:#535454;max-width:40ch}.soft{color:#5a5b5d}
+.copy .soft{font-size:14px;margin-top:15px}
+.stage{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(110deg,transparent 14%,#ffffff4f 14.3% 23%,transparent 23.3% 25%,#ffffff40 25.3% 38%,transparent 38.3%),radial-gradient(ellipse at 46% 22%,#f0efec,#d0cec9 90%);overflow:hidden}
+.stage:before{content:'';position:absolute;inset:77% 0 0;background:linear-gradient(#d3d0c97a,#e8e5deba)}
+.mirrors{display:flex;position:relative;justify-content:center;align-items:center;height:clamp(465px,59vh,695px);margin:15px 0 0}
+.mirror{width:30%;height:80%;padding:0;overflow:visible;flex:none;transition:scale .27s ease}
+.mirror svg{width:100%;height:100%;display:block;overflow:visible}
+.mirror.mid{width:37%;height:100%;z-index:1;pointer-events:none}
+button.mirror:hover{scale:1.06;filter:none}
+.mirror:first-child{transform:translateX(6%)}.mirror:last-child{transform:translateX(-6%)}
+.tray{display:grid;justify-items:center;position:relative;gap:12px;padding:0 16px 30px}
+.look{font:italic 22px Georgia,serif;text-align:center}
+.sws{display:flex;gap:7px}.sw{border:1px solid transparent;padding:4px;border-radius:100%;position:relative}.sw i{display:block;width:30px;height:30px;border-radius:50%;border:1px solid #0002}
+.sw[aria-pressed=true]{border-color:#202742}.sw span{position:absolute;bottom:115%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#222327;color:white;border-radius:6px;padding:4px 8px;font-size:13px;visibility:hidden}
+.sw:is(:hover,:focus-visible) span{visibility:visible}
+#how h2,.shapes h2{text-align:center}.steps>*:before{display:none}.steps li{display:grid;grid-template-columns:105px 1fr;gap:18px;align-items:center}
+.steps svg{width:100%;background:#efeeeb;border-radius:80px 80px 8px 8px;padding:10px 0}.steps p,.shape p{font-size:15px}
+.shapes{background:#f7f6f3}.row{margin-top:38px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.shape svg{display:block;width:100%;background:#e8e6e2;border-radius:8px;padding:15px;margin-bottom:18px}
+.shape:hover svg{background:#e1e5f5}.shape h3{font-size:24px}.shape p,.two p{color:#545558}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9%}.two p+p{margin-top:12px}
+.faq{max-width:860px;margin:78px auto 0}.end{background:#eff2fc}
+dialog{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%}dialog iframe{width:100%;height:calc(100% - 44px);border:0;display:block}
+#back{font-size:14px;height:44px;padding:0 18px;background:#eff2fc;color:var(--accent);width:100%;text-align:left}
+@media(max-width:1100px){.steps li{grid-template-columns:1fr}.steps svg{width:100px}.row{grid-template-columns:repeat(3,1fr)}.shape svg{height:210px}.copy{padding:40px 28px}.mirrors{height:460px}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.copy{text-align:center;padding:36px 5% 26px}.eyebrow{justify-content:center}.lead{margin:14px auto 20px;font-size:17px}.stage{grid-row:2}.mirrors{height:clamp(265px,72vw,425px);margin:0}.look{font-size:18px}.tray{gap:6px;padding-bottom:15px}.sw i{width:26px;height:26px}.two{grid-template-columns:1fr;gap:38px}.steps li{grid-template-columns:95px 1fr}.langs a{padding:8px 5px}.logo{font-size:22px;gap:3px}.nav{min-height:64px}.copy .soft{font-size:13px}.btn{font-size:15px}h1{font-size:clamp(38px,9vw,55px)}}
+@media(max-width:560px){.row{grid-template-columns:1fr 1fr}.shape svg{height:172px}.langs{font-size:12px}.logo svg{width:25px}.sws{gap:5px}.shape h3{font-size:21px}.steps li{align-items:start}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="skin"><stop stop-color="#ae7861"/><stop offset=".34" stop-color="#e0ad90"/><stop offset=".65" stop-color="#f4c6a9"/><stop offset="1" stop-color="#c58c73"/></linearGradient>
+<linearGradient id="hair" x2=".8" y2=".4"><stop stop-color="#281e21"/><stop offset=".45" stop-color="#624138"/><stop offset="1" stop-color="#271c1c"/></linearGradient>
+<radialGradient id="floorShade"><stop stop-color="#463f39" stop-opacity=".38"/><stop offset="1" stop-color="#46403a" stop-opacity="0"/></radialGradient>
+<g id="arm"><path d="M38 1Q51 1 52 20L59 99Q63 110 59 146L56 185Q63 203 53 215L50 203L48 208L47 196L50 184L47 123L48 105L35 46Z" fill="url(#skin)"/><path d="M49 179L57 180" stroke="white" stroke-width="2"/></g>
 </defs></svg>
-
-<header><div class="in">
-  <a class="brand" href="./">Bridal Fitting Room</a>
-  <nav aria-label="Main"><a href="#how" data-t="nHow">How it works</a><a href="#shapes" data-t="nShapes">Dress shapes</a><a href="#questions" data-t="nQ">Questions</a><a class="btn" href="app/" data-t="open">Open the app</a></nav>
+<header id="top"><div class="in nav"><a class="logo" href="#top"><svg width="39" height="42" viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 38C-5 24 0 4 20 27C40 4 45 24 20 38ZM20 37C-2 3 11-6 20 22C29-6 42 3 20 37Z"/></svg>Bridal <em>Atelier</em></a>  <nav class="links" aria-label="Main"><a href="#how" data-t="nHow">How it works</a><a href="#shapes" data-t="nShapes">Dress shapes</a><a href="#questions" data-t="nQ">Questions</a><a class="btn" href="app/" data-room data-t="open">Open the app</a></nav>
   <div class="langs" id="langs" role="group" aria-label="Language"><a href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a><a href="?lang=kk" lang="kk" hreflang="kk" aria-label="Қазақша">ҚАЗ</a><a href="?lang=ru" lang="ru" hreflang="ru" aria-label="Русский">РУС</a></div>
-</div></header>
-
-<main>
+</div></header><main>
 <section class="hero" aria-labelledby="t">
-  <div class="copy">
-    <h1 id="t" data-t="h1">See the dress on you first</h1>
-    <p data-t="lead">Design a wedding dress, add a full-length photo, and see it on your own body before you book a fitting.</p>
-  </div>
-  <div class="mirrors" id="mirrors"></div>
+  <div class="copy"><div class="eyebrow" data-t="studio">Virtual fitting room</div>
+<h1 id="t" data-t="h1">Find your wedding dress silhouette</h1>
+<p class="lead" data-t="lead">Choose a gown and change its colour. Then try it on the mannequin or add a full-length photo of yourself.</p>    <a class="btn" href="app/" data-room id="try" data-t="try">Try this gown on your photo</a>
+    <p class="soft" data-t="free">Free, with no account. Your photo stays in your browser.</p>
+  </div><div class="stage">  <div class="mirrors" id="mirrors"></div>
   <div class="tray">
     <p class="look" id="look" aria-live="polite"></p>
-    <div class="sws" id="sws" role="group" aria-label="Fabric colour" data-ta="fab"></div>
-    <a class="btn" href="app/" id="try" data-t="try">Try this gown on your photo</a>
-    <p class="soft" data-t="free">Free, with no account. Your photo stays in your browser.</p>
-  </div>
-</section>
+    <div class="sws" id="sws" role="group" aria-label="Fabric colour" data-ta="fab"></div></div></div></section>
 
 <section class="band" id="how"><div class="in">
   <h2 data-t="how">How it works</h2>
@@ -183,23 +128,83 @@ nav{display:none}
 
 <section class="band end"><div class="in">
   <h2 data-t="end">Ready to step up to the mirror?</h2>
-  <a class="btn" href="app/" data-t="openRoom">Open the fitting room</a>
+  <a class="btn" href="app/" data-room data-t="openRoom">Open the fitting room</a>
 </div></section>
 </main>
 
-<footer><div class="in"><span data-t="foot">Bridal Fitting Room is a working prototype.</span><a href="https://github.com/Eldar0904/bridal-fitting-room" data-t="src">Source code on GitHub</a></div></footer>
-
-<script src="gowns.js"></script>
+<footer><div class="in"><span data-t="foot">Bridal Atelier is a working prototype.</span><a href="https://github.com/Eldar0904/bridal-fitting-room" data-t="src">Source code on GitHub</a></div></footer>
+<dialog id="studio"><button id="back" data-t="back">← Back to the collection</button><iframe title="Bridal Atelier"></iframe></dialog>
 <script>
 {
-const $=id=>document.getElementById(id);
-const A='M40 790V300A260 260 0 0 1 560 300V790Z';
-let uid=0;
-const worn=c=>`<g transform="translate(300 232) scale(1.1)">${MANNEQUIN}${dress(c,'g'+uid++)}</g>`;
-const mirror=c=>`<svg viewBox="28 10 544 790" aria-hidden="true"><path d="${A}" fill="url(#gl)"/><g clip-path="url(#ar)"><path d="M120 40H250L60 790H-70Z" fill="#fff" opacity=".2"/><ellipse cx="300" cy="704" rx="180" ry="15" opacity=".1"/>${worn(c)}</g><path d="${A}" fill="none" stroke="url(#fr)" stroke-width="14"/><circle cx="300" cy="26" r="9" fill="url(#fr)"/></svg>`;
+const $=id=>document.getElementById(id);const SIL={
+  ball:{n:'Ball gown',hw:170,hem:420,w:100,d:W=>`M-31 ${W}C-70 ${W+40} -150 300 -170 420Q0 448 170 420C150 300 70 ${W+40} 31 ${W}Z`},
+  aline:{n:'A-line',hw:118,hem:420,w:100,d:W=>`M-31 ${W}C-50 ${W+60} -95 300 -118 420Q0 440 118 420C95 300 50 ${W+60} 31 ${W}Z`},
+  mermaid:{n:'Mermaid',hw:142,hem:424,w:100,tr:18,d:W=>`M-31 ${W}C-46 ${W+70} -42 250 -26 300C-48 360 -110 405 -142 424Q0 446 142 424C110 405 48 360 26 300C42 250 46 ${W+70} 31 ${W}Z`},
+  sheath:{n:'Sheath',hw:46,hem:420,w:100,d:W=>`M-31 ${W}C-44 ${W+80} -40 330 -46 420Q0 430 46 420C40 330 44 ${W+80} 31 ${W}Z`},
+  empire:{n:'Empire',hw:96,hem:420,w:62,d:()=>`M-35 62C-52 170 -80 330 -96 420Q0 436 96 420C80 330 52 170 35 62Z`},
+  tea:{n:'Tea length',hw:112,hem:330,w:100,d:W=>`M-31 ${W}C-62 ${W+50} -100 270 -112 330Q0 348 112 330C100 270 62 ${W+50} 31 ${W}Z`}
+};
+const NECK={sweet:'Sweetheart',vneck:'V-neck',off:'Off-shoulder',bateau:'Bateau'};
+const COL={white:{n:'Optic white',h:'#fbfbfd'},ivory:{n:'Ivory',h:'#f5eedc'},champagne:{n:'Champagne',h:'#ead6b5'},blush:{n:'Blush',h:'#f1d2cd'},mist:{n:'Silver mist',h:'#dde1e8'},noir:{n:'Midnight',h:'#34303f'}};
+const SLV={none:'None',cap:'Cap',long:'Long lace'};
+const VEIL={none:'None',finger:'Fingertip',chapel:'Chapel',cath:'Cathedral'};
+const VLEN={finger:210,chapel:430,cath:560};
+const DEF={sil:'ball',neck:'sweet',color:'ivory',sleeves:'none',veil:'chapel',train:40,lace:true,sash:false,x:300,y:232,s:1.1,r:0};
 
+const mix=(h,t,f)=>'#'+[1,3,5].map(i=>{const a=parseInt(h.substr(i,2),16),b=parseInt(t.substr(i,2),16);return Math.round(a+(b-a)*f).toString(16).padStart(2,'0')}).join('');
+
+function bodice(k,W,e){
+  const m=(34+W)/2,mb=(3+W)/2,m2=(38+W)/2,v=Math.min(60,W-8);
+  if(k==='vneck')return `M-41 2L-31 0L0 ${v}L31 0L41 2C43 ${mb} ${e+5} ${W-10} ${e} ${W}L${-e} ${W}C${-e-5} ${W-10} -43 ${mb} -41 2Z`;
+  if(k==='off')return `M-60 16Q0 34 60 16L58 32Q47 33 38 38C41 ${m2} ${e+4} ${W-8} ${e} ${W}L${-e} ${W}C${-e-4} ${W-8} -41 ${m2} -38 38Q-47 33 -58 32Z`;
+  if(k==='bateau')return `M-44 3Q0 18 44 3C45 ${mb} ${e+5} ${W-10} ${e} ${W}L${-e} ${W}C${-e-5} ${W-10} -45 ${mb} -44 3Z`;
+  return `M-37 34Q-20 16 0 36Q20 16 37 34C41 ${m} ${e+4} ${W-8} ${e} ${W}L${-e} ${W}C${-e-4} ${W-8} -41 ${m} -37 34Z`;
+}
+
+function dress(c,p){
+  const S=SIL[c.sil],W=S.w,e=W===62?35:31,base=COL[c.color].h,dark=c.color==='noir';
+  const sh=mix(base,'#4a3a40',dark?.35:.16),hi=mix(base,'#ffffff',.6),line=mix(base,'#4a3a40',dark?.5:.3);
+  const sk=S.d(W),bd=bodice(c.neck,W,e);
+  let o=`<defs><linearGradient id="${p}g" x1="0" x2="1"><stop offset="0" stop-color="${sh}"/><stop offset=".38" stop-color="${base}"/><stop offset=".5" stop-color="${hi}"/><stop offset=".62" stop-color="${base}"/><stop offset="1" stop-color="${sh}"/></linearGradient>
+  <pattern id="${p}l" width="14" height="14" patternUnits="userSpaceOnUse"><g fill="none" stroke="${line}" stroke-width=".7"><circle cx="7" cy="7" r="2.6"/><circle cx="0" cy="0" r="1.4"/><circle cx="14" cy="0" r="1.4"/><circle cx="0" cy="14" r="1.4"/><circle cx="14" cy="14" r="1.4"/><path d="M7 1.5V4M7 10V12.5M1.5 7H4M10 7H12.5"/></g></pattern></defs>`;
+  if(c.veil!=='none'){const L=VLEN[c.veil],h=60+L*.22;o+=`<path d="M-16 -86C-62 -50 ${-h} ${L*.55} ${-h} ${L}Q0 ${L+24} ${h} ${L}C${h} ${L*.55} 62 -50 16 -86Z" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/><ellipse cx="0" cy="-86" rx="14" ry="4" fill="${mix('#c9a46a','#ffffff',.3)}"/>`}
+  if(c.train>0&&c.sil!=='tea'){const t=c.train,hw=S.hw,h=S.hem,up=S.tr||60;o+=`<path d="M${-hw*.7} ${h-up}Q${-hw*1.15-t*.3} ${h+t*.6} 0 ${h+t}Q${hw*1.15+t*.3} ${h+t*.6} ${hw*.7} ${h-up}Z" fill="${sh}"/>`}
+  o+=`<path class="skirt" d="${sk}" fill="url(#${p}g)" stroke="${line}" stroke-width=".6"/>`;
+  o+=`<defs><clipPath id="${p}sk"><path d="${sk}"/></clipPath><linearGradient id="${p}silk"><stop stop-color="#76654b" stop-opacity="0"/><stop offset=".38" stop-color="#56463f" stop-opacity=".15"/><stop offset=".62" stop-color="white" stop-opacity=".26"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#${p}sk)">`;
+  for(let j=-4;j<5;j++){const h=S.hem,b=S.hw*j*.235,u=6.7*j;o+=`<path d="M${u} ${W} Q${u*1.5} ${h*.58} ${b-S.hw*.15} ${h+28} H${b+S.hw*.15} Q${u*1.5+6} ${h*.58} ${u+3} ${W}" fill="url(#${p}silk)"/>`}
+  o+='</g>';
+
+  /* folds follow the skirt; the mermaid narrows at the knee, so it needs its own line */
+  for(let i=-3;i<=3;i++)o+=`<path d="${c.sil==='mermaid'?`M${i*8} ${W+6}C${i*11} ${W+70} ${i*9} 250 ${i*7} 300C${i*13} 350 ${i*28} 400 ${i*40} 421`:`M${i*8} ${W+6}Q${i*S.hw*.18} ${(W+S.hem)/2} ${i*S.hw*.3} ${S.hem-3}`}" fill="none" stroke="${line}" stroke-opacity=".15" stroke-width="1.1"/>`;
+  if(c.lace)o+=`<path d="${sk}" fill="url(#${p}l)" opacity=".55" style="clip-path:inset(0 0 45% 0)"/>`;
+  o+=`<path d="${bd}" fill="url(#${p}g)" stroke="${line}" stroke-width=".9"/>`;
+  if(c.lace)o+=`<path d="${bd}" fill="url(#${p}l)" opacity=".7"/>`;
+  if(c.sleeves==='cap'){const s=`<path d="M38 2Q56 3 61 24L47 29Q46 12 38 2Z" fill="url(#${p}g)" stroke="${line}" stroke-width=".8"/>`;o+=s+`<g transform="scale(-1 1)">${s}</g>`}
+  if(c.sleeves==='long'){const s=`<path d="M40 2Q57 6 58 30L62 150Q64 185 60 210L45 210L43 150L42 40Z" fill="${base}" fill-opacity=".42" stroke="${line}" stroke-opacity=".6"/><path d="M40 2Q57 6 58 30L62 150Q64 185 60 210L45 210L43 150L42 40Z" fill="url(#${p}l)"/>`;o+=s+`<g transform="scale(-1 1)">${s}</g>`}
+  if(c.sash)o+=`<path d="M${-e-1} ${W-7}Q0 ${W-3} ${e+1} ${W-7}L${e+1} ${W+5}Q0 ${W+9} ${-e-1} ${W+5}Z" fill="#c9a46a"/><path d="M8 ${W+2}L18 ${W+44}L10 ${W+40}L4 ${W+46}Z" fill="#b8924f"/>`;
+  return o;
+}
+
+const MANNEQUIN=`
+<path d="M-33 92L34 92Q51 139 39 196L28 265Q35 295 17 385L19 399L25 415H5L4 385L4 272L0 193L-6 266L-10 385L-8 415H-29L-21 391L-28 310L-25 264L-41 171Z" fill="url(#skin)"/>
+<path d="M-24 399L-9 401L-5 422Q-21 428-34 420Z M5 401L19 400L30 420Q19 426 4 423Z" fill="#f7f4ea" stroke="#a49d8a"/>
+<use href="#arm"/><use href="#arm" transform="scale(-1 1)"/>
+<path d="M-10-48Q-8-17-15-14L-42 1L-35 42L-30 100H30L36 36L42 1L15-14Q9-20 10-48Z" fill="url(#skin)"/>
+<path d="M-10-43L10-43L9-28L-9-20Z" fill="#a36552" opacity=".4"/>
+<path d="M-15-13Q0 19 15-13" fill="none" stroke="#fff5da" stroke-width="1.25"/><circle cy="4" r="2.5" fill="white"/>
+<ellipse cy="-95" rx="16" ry="13" fill="url(#hair)"/>
+<path d="M-24-56Q-34-91 0-92Q35-90 24-57L17-43H-19Z" fill="url(#hair)"/>
+<path d="M-21-72Q-20-86 0-86Q22-84 21-69L18-51Q15-40 4-34Q0-32-4-34Q-15-40-18-51Z" fill="url(#skin)"/>
+<path d="M-23-54Q-30-91 3-91Q29-87 23-56Q18-73 7-79Q-5-64-20-66L-22-45Z" fill="url(#hair)"/>
+<path d="M-15-62Q-10-65-5-62M5-62Q11-65 15-62M-16-58Q-11-54-6-57M6-57Q11-54 16-58" fill="none" stroke="#452d29" stroke-width="1.25"/>
+<path d="M0-58L-2-50L2-50" stroke="#ae7662" fill="none"/>
+<path d="M-6-45Q0-47 6-45Q0-39-6-45" fill="#a7524c"/>
+<g fill="#fffdf5"><circle cx="-20" cy="-49" r="2.5"/><circle cx="20" cy="-49" r="2.5"/></g>
+`;let uid=0;
+const worn=c=>`<g transform="translate(300 232) scale(1.1)">${MANNEQUIN}${dress(c,'g'+uid++)}</g>`;
+const mirror=c=>`<svg viewBox="100 74 400 707" aria-hidden="true"><ellipse cx="300" cy="717" rx="185" ry="30" fill="url(#floorShade)"/>${worn(c)}</svg>`;
 const base={sleeves:'none',veil:'none',train:40,lace:false,sash:false};
-let set=[{...base,sil:'ball',neck:'off',color:'blush'},{...base,sil:'aline',neck:'sweet',color:'ivory',veil:'chapel',lace:true},{...base,sil:'mermaid',neck:'vneck',color:'champagne',sleeves:'long',lace:true}];
+let set=[{...base,sil:'aline',neck:'off',color:'blush'},{...base,sil:'ball',neck:'sweet',color:'ivory',veil:'chapel',lace:true},{...base,sil:'mermaid',neck:'vneck',color:'champagne',sleeves:'long',lace:true}];
 const EN={
   title:document.title,desc:document.querySelector('meta[name=description]').content,front:'Bring forward',
   sil:Object.fromEntries(Object.entries(SIL).map(([k,v])=>[k,v.n])),col:Object.fromEntries(Object.entries(COL).map(([k,v])=>[k,v.n])),
@@ -210,7 +215,7 @@ for(const e of document.querySelectorAll('[data-t]'))EN[e.dataset.t]=e.textConte
 for(const e of document.querySelectorAll('[data-ta]'))EN[e.dataset.ta]=e.getAttribute('aria-label');
 const listed=(L,c)=>`${L.sil[c.sil]}, ${L.col[c.color].toLowerCase()}, ${L.neck[c.neck]}`;
 const KK={
-  title:'Bridal Fitting Room — үйлену көйлегін онлайн киіп көру',desc:'Үйлену көйлегін құрастырып, өз фотоңыздан көріңіз. Тегін, тіркелусіз, фотоңыз браузеріңізден шықпайды.',front:'Алға шығару',
+  title:'Bridal Atelier — үйлену көйлегін онлайн киіп көру',desc:'Үйлену көйлегін құрастырып, өз фотоңыздан көріңіз. Тегін, тіркелусіз, фотоңыз браузеріңізден шықпайды.',front:'Алға шығару',
   nHow:'Қалай жұмыс істейді',nShapes:'Көйлек пішіндері',nQ:'Сұрақтар',open:'Қолданбаны ашу',
   h1:'Көйлекті алдымен өз бойыңыздан көріңіз',lead:'Үйлену көйлегін құрастырып, толық бойыңыз түскен фото қосыңыз. Салонға бармай тұрып, оның өзіңізде қалай көрінетінін біліңіз.',
   try:'Осы көйлекті фотомнан көру',free:'Тегін, тіркелу қажет емес. Фотоңыз браузеріңізден шықпайды.',fab:'Мата түсі',
@@ -224,7 +229,7 @@ const KK={
   q2:'Телефонда жұмыс істей ме?',a2:'Телефонға арналған нұсқасы бар: айна экранда тұрады, ал баптаулар төменгі панельде орналасқан. Көйлек өлшемін екі саусақпен өзгертуге болады. Бұл — алғашқы нұсқа, сондықтан кейбір телефондарда басқаша жұмыс істеуі мүмкін.',
   q3:'Фотодан мені таппаса ше?',a3:'«Түртіп келтіру» түймесін басыңыз: бір иықты, екінші иықты, содан кейін екі аяқтың арасындағы еденді түртіңіз. Көйлек осы үш нүкте бойынша келтіріледі. Аяғыңыз көрінетін анық фото ең жақсы нәтиже береді.',
   q4:'Фотосыз көруге бола ма?',a4:'Иә. Қолданба ашылғанда «Алдымен манекенмен көру» дегенді таңдаңыз.',q5:'Сақтаған көйлектерім жоғалмай ма?',a5:'Олар сіз пайдаланған құрылғыдағы браузерде сақталады. Браузер деректерін тазаласаңыз, өшіп кетеді.',
-  end:'Айна алдына келуге дайынсыз ба?',openRoom:'Киіп көру бөлмесін ашу',foot:'Bridal Fitting Room — жұмыс істейтін прототип.',src:'GitHub-тағы бастапқы код',
+  end:'Айна алдына келуге дайынсыз ба?',openRoom:'Киіп көру бөлмесін ашу',foot:'Bridal Atelier — жұмыс істейтін прототип.',src:'GitHub-тағы бастапқы код',
   sil:{ball:'Бал көйлегі',aline:'А-силуэт',mermaid:'Су перісі',sheath:'Тік көйлек',empire:'Ампир',tea:'Миди'},
   col:{white:'Ақ',ivory:'Піл сүйегі түсті',champagne:'Шампан түсті',blush:'Ақшыл қызғылт',mist:'Күміс түсті',noir:'Түнгі көк'},
   neck:{sweet:'жүрек пішінді ойынды',vneck:'V-тәрізді ойынды',off:'ашық иық',bateau:'қайық пішінді ойынды'},
@@ -232,7 +237,7 @@ const KK={
   name:c=>listed(KK,c)
 };
 const RU={
-  title:'Bridal Fitting Room — онлайн-примерка свадебных платьев',desc:'Создайте свадебное платье и посмотрите на него на своём фото. Бесплатно, без регистрации, фото не покидает ваш браузер.',front:'Показать в центре',
+  title:'Bridal Atelier — онлайн-примерка свадебных платьев',desc:'Создайте свадебное платье и посмотрите на него на своём фото. Бесплатно, без регистрации, фото не покидает ваш браузер.',front:'Показать в центре',
   nHow:'Как это работает',nShapes:'Силуэты',nQ:'Вопросы',open:'Открыть приложение',
   h1:'Сначала посмотрите платье на себе',lead:'Создайте свадебное платье, добавьте фото в полный рост и посмотрите, как оно выглядит на вас, ещё до записи на примерку.',
   try:'Примерить это платье на фото',free:'Бесплатно и без регистрации. Фото не покидает ваш браузер.',fab:'Цвет ткани',
@@ -246,13 +251,16 @@ const RU={
   q2:'Работает ли это на телефоне?',a2:'Есть версия для телефона: зеркало остаётся на экране, а настройки находятся на панели внизу. Размер платья можно менять двумя пальцами. Это ранняя версия, поэтому на некоторых телефонах возможны отличия.',
   q3:'Что делать, если меня не нашли на фото?',a3:'Нажмите «Подгонка касанием» и коснитесь одного плеча, второго плеча, а затем пола между ступнями. Платье подгонится по этим трём точкам. Лучше всего подходит чёткое фото, на котором видны ступни.',
   q4:'Можно попробовать без фото?',a4:'Да. Когда приложение откроется, выберите «Сначала на манекене».',q5:'Сохранятся ли мои варианты?',a5:'Они хранятся в браузере на том устройстве, где вы их создали. Если очистить данные браузера, они удалятся.',
-  end:'Готовы подойти к зеркалу?',openRoom:'Открыть примерочную',foot:'Bridal Fitting Room — рабочий прототип.',src:'Исходный код на GitHub',
+  end:'Готовы подойти к зеркалу?',openRoom:'Открыть примерочную',foot:'Bridal Atelier — рабочий прототип.',src:'Исходный код на GitHub',
   sil:{ball:'Бальное',aline:'А-силуэт',mermaid:'Русалка',sheath:'Прямое',empire:'Ампир',tea:'Миди'},
   col:{white:'Белый',ivory:'Айвори',champagne:'Шампань',blush:'Пудровый',mist:'Серебристый',noir:'Тёмно-синий'},
   neck:{sweet:'вырез «сердечко»',vneck:'V-образный вырез',off:'открытые плечи',bateau:'вырез «лодочка»'},
   txt:{ball:'Облегающий верх и пышная юбка от талии.',aline:'Плавно расширяется от талии к подолу.',mermaid:'Облегает бёдра и расширяется от колен.',sheath:'Узкая прямая линия сверху донизу.',empire:'Завышенная талия, сразу под грудью.',tea:'Пышная юбка до середины икры.'},
   name:c=>listed(RU,c)
 };
+Object.assign(EN,{try:'Try this gown',end:'Create your own look',a1:'Your photo stays in this browser. Automatic fitting loads body detection software from jsDelivr.',a4:'Yes. The fitting room opens on a mannequin. Add a photo whenever you like.'});
+Object.assign(RU,{studio:'Виртуальная примерочная',h1:'Найдите свой силуэт свадебного платья',lead:'Выберите платье и цвет ткани. Примерьте его на манекене или добавьте своё фото в полный рост.',try:'Примерить платье',end:'Создайте свой образ',back:'← К коллекции',a1:'Фото остаётся в браузере. Для автоподгонки загружается программа распознавания позы с jsDelivr.',a4:'Да. При открытии платье уже на манекене. Фото можно добавить в любой момент.'});
+Object.assign(KK,{studio:'Виртуалды киім өлшеу бөлмесі',h1:'Өзіңізге жарасатын көйлекті табыңыз',lead:'Үйлену көйлегінің пішіні мен түсін таңдаңыз. Манекеннен көріңіз немесе толық бойыңыз түскен фотоны қосыңыз.',try:'Көйлекті киіп көру',end:'Өз образыңызды жасаңыз',back:'← Жинаққа оралу',a1:'Фото браузеріңізде қалады. Автоматты келтіру үшін jsDelivr сайтынан дене қалпын анықтайтын бағдарлама жүктеледі.',a4:'Иә. Бастапқыда көйлек манекенде көрсетіледі. Фотоны кез келген уақытта қоса аласыз.'});
 const LANG={en:EN,kk:KK,ru:RU};
 let T=EN;
 const name=c=>T.name(c);
@@ -270,11 +278,11 @@ $('mirrors').addEventListener('click',e=>{const b=e.target.closest('[data-i]');i
 const carry=c=>{try{localStorage.setItem('wdfr-cur',JSON.stringify({...DEF,...c}))}catch(_){}};
 $('try').addEventListener('click',()=>carry(set[1]));
 
-const shapes=()=>{$('row').innerHTML=Object.entries(SIL).map(([k,v])=>`<a class="shape" href="app/" data-s="${k}"><svg viewBox="-180 0 360 470" aria-hidden="true">${dress({...base,sil:k,neck:'sweet',color:'ivory',train:k==='tea'?0:30,lace:true},'r'+k)}</svg><h3>${T.sil[k]}</h3><p>${T.txt[k]}</p></a>`).join('')};
+const shapes=()=>{$('row').innerHTML=Object.entries(SIL).map(([k,v])=>`<a class="shape" href="app/" data-room data-s="${k}"><svg viewBox="-180 0 360 470" aria-hidden="true">${dress({...base,sil:k,neck:'sweet',color:'ivory',train:k==='tea'?0:30,lace:true},'r'+k)}</svg><h3>${T.sil[k]}</h3><p>${T.txt[k]}</p></a>`).join('')};
 $('row').addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(a)carry({...base,sil:a.dataset.s,neck:'sweet',color:'ivory',lace:true})});
 
-const person=`<g transform="translate(300 232) scale(1.1)">${MANNEQUIN}<path d="M-36 130H36L31 396H7L0 180L-7 396H-31Z" fill="#4d4658"/><path d="M-32 394H-6V406H-38ZM32 394H6V406H38Z" fill="#2a1b21"/><path d="M-47 3Q-28 -5 -15 -8Q0 8 15 -8Q28 -5 47 3L58 48L44 52L38 140H-38L-44 52L-58 48Z" fill="#b9687f"/></g>`;
-const dots=[[-46,8],[46,8],[-30,138],[30,138],[-20,398],[20,398]].map(([x,y])=>`<circle cx="${300+x*1.1}" cy="${232+y*1.1}" r="11" fill="#9b3553" stroke="#fff" stroke-width="4"/>`).join('');
+const person=`<g transform="translate(300 232) scale(1.1)">${MANNEQUIN}<path d="M-36 130H36L31 396H7L0 180L-7 396H-31Z" fill="#4d4658"/><path d="M-32 394H-6V406H-38ZM32 394H6V406H38Z" fill="#2a1b21"/><path d="M-47 3Q-28 -5 -15 -8Q0 8 15 -8Q28 -5 47 3L58 48L44 52L38 140H-38L-44 52L-58 48Z" fill="#54649b"/></g>`;
+const dots=[[-46,8],[46,8],[-30,138],[30,138],[-20,398],[20,398]].map(([x,y])=>`<circle cx="${300+x*1.1}" cy="${232+y*1.1}" r="11" fill="#304bb3" stroke="#fff" stroke-width="4"/>`).join('');
 const floor='<ellipse cx="300" cy="684" rx="150" ry="12" opacity=".12"/>';
 const fin={...base,sil:'aline',neck:'sweet',color:'ivory',veil:'finger',lace:true,sash:true,train:20};
 $('s1').innerHTML=floor+person;
@@ -288,13 +296,12 @@ function setLang(l){
   for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',T[e.dataset.ta]);
   for(const a of $('langs').children)a.lang===l?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
   swatches();shapes();draw();
-  for(const a of document.querySelectorAll('a[href^="app/"]'))a.href='app/?lang='+l;
+  for(const a of document.querySelectorAll('[data-room]'))a.href=(location.protocol==='file:'?'https://eldar0904.github.io/bridal-fitting-room/app/':'app/')+'?lang='+l;
 }
 $('langs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
-  setLang(a.lang);history.replaceState(null,'','?lang='+a.lang+location.hash);try{localStorage.setItem('wdfr-lang',a.lang)}catch(_){}});
+  setLang(a.lang);try{history.replaceState(null,'','?lang='+a.lang+location.hash)}catch(e){}try{localStorage.setItem('wdfr-lang',a.lang)}catch(_){}});
 let kept=null;try{kept=localStorage.getItem('wdfr-lang')}catch(_){}
 setLang([new URLSearchParams(location.search).get('lang'),kept,(navigator.language||'').slice(0,2)].find(l=>Object.hasOwn(LANG,l))||'en');
 }
 </script>
-</body>
-</html>
+</body></html>
