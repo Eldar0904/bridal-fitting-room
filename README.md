@@ -4,7 +4,7 @@ A virtual fitting room for wedding dresses. Design a gown, upload a full-length 
 
 **[Landing page](https://eldar0904.github.io/bridal-fitting-room/)** · **[Open the live app](https://eldar0904.github.io/bridal-fitting-room/app/)**
 
-![Three gowns in arched gold mirrors](cover.png)
+![Bridal Atelier: two wedding gowns in a light studio beside the phone version](cover.png)
 
 **Status:** working prototype. The gowns are illustrations, not real shop dresses.
 
@@ -41,7 +41,7 @@ Pushing to `main` publishes both through GitHub Pages.
 | `gowns.js` | Gown drawings for the landing page, generated from the app |
 | `tools/sync_gowns.py` | Regenerates `gowns.js`. Run it after changing a gown in the app |
 | `cover.png` | Cover image, 1600 × 720 |
-| `tools/make_cover.py` | Builds `cover.html` from the app's own gown drawings. Run it from the project folder, then screenshot the page at 1600 × 720 to update the cover |
+| `tools/make_cover.py` | Builds `cover.html` from the real landing page and phone version. Serve the project folder, then screenshot the page at 1600 × 720 to update the cover |
 
 ## Known limits
 
