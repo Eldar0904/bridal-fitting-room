@@ -14,7 +14,7 @@ A virtual fitting room for wedding dresses. Design a gown, upload a full-length 
 - **Automatic fitting:** finds the shoulders, hips and feet in the photo, then positions, sizes and tilts the gown. "Fit by tapping" is the manual backup.
 - **Gown designer:** 6 silhouettes, 4 necklines, 6 fabric colours, sleeves, veils, train length, lace overlay and gold sash.
 - **Saved looks:** kept in the visitor's own browser.
-- **Phone layout:** the mirror stays in view, with options in a tabbed bottom panel.
+- **Phone version:** screens under 620 px wide open `mobile/` instead: full-screen gowns to swipe through, a mirror with picture options, side-by-side looks and a sample salon booking that sends nothing. The current gown, saved looks and language are shared with the computer version.
 - **Privacy:** photos are processed in the browser and are never uploaded.
 
 ## Run it
@@ -36,7 +36,8 @@ Pushing to `main` publishes both through GitHub Pages.
 | File | Purpose |
 |---|---|
 | `index.html` | Landing page. Both pages are in English, Kazakh and Russian: link to a language with `?lang=en`, `?lang=kk` or `?lang=ru` |
-| `app/index.html` | The app: page, styles and code |
+| `app/index.html` | The app for computers and tablets: page, styles and code. Sends phones to `mobile/` |
+| `mobile/index.html` | The app for phones, with its own gown drawings. Sends wider screens to `app/` |
 | `gowns.js` | Gown drawings for the landing page, generated from the app |
 | `tools/sync_gowns.py` | Regenerates `gowns.js`. Run it after changing a gown in the app |
 | `cover.png` | Cover image, 1600 × 720 |
