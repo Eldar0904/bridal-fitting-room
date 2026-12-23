@@ -6,7 +6,7 @@
 <title>Bridal Atelier</title>
 <script>/* wider screens get the full version in /app/ */
 if(/\/mobile\/(index\.html)?$/.test(location.pathname)&&location.protocol!=='file:'&&!matchMedia('(max-width:619.98px)').matches)location.replace('../app/'+location.search)</script>
-<meta name="claude:search" content="Bridal Atelier on phones: a virtual wedding dress fitting room. Swipe through full-screen gowns on velvet stages, step into the mirror to change shape, neckline, fabric, veil and sleeves, or upload a photo and have the gown fitted to the body. Save looks, compare two side by side and try a sample salon booking. Deep wine colours, spotlight, large serif type. Also known as a bridal try-on app. English, Kazakh and Russian.">
+<meta name="claude:search" content="Bridal Atelier on phones: a virtual wedding dress fitting room. Swipe through full-screen gowns on velvet stages, step into the mirror to change shape, neckline, fabric, veil and sleeves, or upload a photo and have the gown fitted to the body. Save looks, and compare two side by side. Deep wine colours, spotlight, large serif type. Also known as a bridal try-on app. English, Kazakh and Russian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
 <style>
@@ -107,7 +107,7 @@ input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--rose)}
 .salon [aria-pressed=true],.day[aria-pressed=true],.time[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}.salon [aria-pressed=true] small,.day[aria-pressed=true],.day[aria-pressed=true] b{color:#fff}
 .ticket{margin:20px;border-radius:28px;padding:26px 22px;color:#fff;display:grid;gap:10px;text-align:center;justify-items:center}.ticket svg{height:230px}.ticket h2{padding:0;font-size:30px}
 /* nav */
-nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--blush);color:var(--soft);padding:2px 8px env(safe-area-inset-bottom,0px);position:relative;z-index:6}
+nav{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--blush);color:var(--soft);padding:2px 8px env(safe-area-inset-bottom,0px);position:relative;z-index:6}
 nav button{min-height:58px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:500}nav [aria-current]{color:var(--rose)}
 .night nav{background:color-mix(in srgb,var(--navg,#5d1f34) 40%,#1c0610);color:#e6c9ce}.night nav [aria-current]{color:#fff}
 @media(max-height:700px){#tray{height:128px}.opt{grid-template-rows:82px auto}.opt>span{height:82px}.opt.sw>span{width:66px;height:66px}nav button{min-height:52px}.card h2{font-size:44px}}
@@ -157,13 +157,15 @@ nav button{min-height:58px;display:grid;justify-items:center;align-content:cente
     <button data-go="gowns"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3l1.500 2h3L15 3l1 5-1.500 3L19 21H5l4.500-10L8 8z"/></svg><span data-l="nGowns">Gowns</span></button>
     <button data-go="mirror"><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11zM9 15l5-5"/></svg><span data-l="mirror">Mirror</span></button>
     <button data-go="looks"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg><span data-l="nLooks">Looks</span></button>
-    <button data-go="visit"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/></svg><span data-l="nVisit">Visit</span></button>
+    <button data-go="visit" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/></svg><span data-l="nVisit">Visit</span></button>
   </nav>
   <p id="toast" aria-live="polite"></p>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
+/* salon booking stays hidden until there are real salons: set to true to bring it back */
+const VISIT=false,VIEWS=['gowns','mirror','looks',...(VISIT?['visit']:[])];
 /* ---------- gowns. Each skirt is one edge curve; every fold is that same curve pulled towards the centre */
 const SIL={
  ball:{n:'Ball gown',hw:170,hem:420,w:100,f:15,net:1.05,e:[[31,100],[70,140],[150,300],[170,420]]},
@@ -345,9 +347,10 @@ function go(v,push=true){view=v;$('home').hidden=v!=='home';$('nav').hidden=v===
  $('app').classList.toggle('night',v==='gowns');$('app').classList.toggle('photo',v==='mirror'&&!!ph);say('');
  if(v==='gowns')tint();if(v==='mirror'){layout();draw()}if(v==='looks')drawLooks();if(v==='visit')drawVisit();
  if(push)try{history.replaceState(null,'','#'+v)}catch(_){}}
+$('nav').querySelector('[data-go=visit]').hidden=!VISIT;
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 $('browse').addEventListener('click',()=>go('gowns'));
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['home','gowns','mirror','looks','visit'].includes(h)&&h!==view)go(h,false)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['home',...VIEWS].includes(h)&&h!==view)go(h,false)});
 /* ---------- feed */
 const HEART='<svg class="ic heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg>';
 function drawFeed(){
@@ -453,7 +456,7 @@ function drawLooks(){const n=looks.length;
  $('looksIn').innerHTML=`<h2>${T.looksT}</h2>`+(!n?`<p class="lead">${T.empty2}</p><div class="pad"><button class="btn dark one" data-go2="gowns">${T.browse}</button></div>`:
  `<p class="lead">${T.looksLead}</p><div class="duo">${sides.map((s,i)=>{const l=looks[s]||looks[0];return`<button class="half velvet" style="--g:${tone(l)}" data-side="${i}" aria-pressed="${side===i}">${pic(l,FULL)}<b>${nameOf(l)}</b><small>${spec(l)}</small></button>`}).join('')}</div>
  <h3>${T.savedT}</h3><div class="rail">${looks.map((l,i)=>`<div class="look"><button data-i="${i}"><span class="velvet" style="--g:${tone(l)}">${pic(l,FULL)}</span>${nameOf(l)}<small>${T.col[l.color]}</small></button><button class="del" data-del="${i}" aria-label="${T.remove(i+1)}"><i>×</i></button></div>`).join('')}</div>
- <div class="pad"><button class="btn line" data-wear>${T.wearA}</button><button class="btn dark" data-go2="visit">${T.book}</button></div>`)}
+ <div class="pad"><button class="btn ${VISIT?'line':'dark one'}" data-wear>${T.wearA}</button>${VISIT?`<button class="btn dark" data-go2="visit">${T.book}</button>`:''}</div>`)}
 $('looksIn').addEventListener('click',e=>{const q=s=>e.target.closest(s),g=q('[data-go2]'),s=q('[data-side]'),d=q('[data-del]'),i=q('[data-i]');
  if(g){if(g.dataset.go2==='visit')Object.assign(st,pick(looks[sides[side]]));bk.ok=false;go(g.dataset.go2)}else if(q('[data-wear]')){mark();Object.assign(st,pick(looks[sides[side]]));go('mirror')}
  else{const keep=$('looksIn').querySelector('.rail')?.scrollLeft;if(s)side=+s.dataset.side;else if(d){const k=+d.dataset.del;looks.splice(k,1);sides=sides.map(v=>Math.max(0,v>k?v-1:Math.min(v,looks.length-1)));store();drawFeed()}else if(i)sides[side]=+i.dataset.i;else return;drawLooks();const r=$('looksIn').querySelector('.rail');if(r)r.scrollLeft=keep}});
@@ -487,7 +490,7 @@ function start(d){let s=d&&d.looks?d:null,lang=null;try{s=s||{st:JSON.parse(loca
  looks=s&&Array.isArray(s.looks)?s.looks.filter(okLook).map(l=>l.ex?{...pick(l),ex:true}:pick(l)):[];sides=[0,Math.min(1,Math.max(0,looks.length-1))];
  $('bride').innerHTML=scene(own?st:{...GOWNS[0],train:40});
  setLang([new URLSearchParams(location.search).get('lang'),lang,(navigator.language||'').slice(0,2)].find(l=>Object.hasOwn(LANG,l))||'en');
- const h=d?.view||location.hash.slice(1);go(['gowns','mirror','looks','visit'].includes(h)?h:'home',false);
+ const h=d?.view||location.hash.slice(1);go(VIEWS.includes(h)?h:'home',false);
  setTimeout(()=>$('home').classList.add('open'),1900);
  window.claude?.hot?.snapshot?.(()=>({st:pick(st),looks,view}))}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

@@ -14,7 +14,7 @@ A virtual fitting room for wedding dresses. Design a gown, upload a full-length 
 - **Automatic fitting:** finds the shoulders, hips and feet in the photo, then positions, sizes and tilts the gown. "Fit by tapping" is the manual backup.
 - **Gown designer:** 6 silhouettes, 4 necklines, 6 fabric colours, sleeves, veils, train length, lace overlay and gold sash.
 - **Saved looks:** kept in the visitor's own browser.
-- **Phone version:** screens under 620 px wide open `mobile/` instead: full-screen gowns to swipe through, a mirror with picture options, side-by-side looks and a sample salon booking that sends nothing. The current gown, saved looks and language are shared with the computer version.
+- **Phone version:** screens under 620 px wide open `mobile/` instead: full-screen gowns to swipe through, a mirror with picture options and side-by-side looks. A sample salon booking screen is hidden until there are real salons (`VISIT` in `mobile/index.html`). The current gown, saved looks and language are shared with the computer version.
 - **Privacy:** photos are processed in the browser and are never uploaded.
 
 ## Run it
