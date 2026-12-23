@@ -1,4 +1,4 @@
-"""Build cover.html, which frames the real landing page and phone version.
+"""Build cover.html, which frames the real landing page and app.
 
 Run from the project folder:
     python tools/make_cover.py
@@ -15,7 +15,7 @@ h1{font:400 92px/1 Georgia,serif;letter-spacing:-3px;margin:0}p{font:27px/1.4 "S
 .phone{left:1262px;top:44px;width:292px;height:632px;border-radius:44px;box-shadow:0 0 0 9px #14040b,0 24px 60px rgba(40,20,30,.45)}.phone iframe{width:375px;height:812px;transform-origin:0 0;transform:scale(.7787)}</style>
 <div id=c><div class="w studio"><iframe src="index.html?lang=en"></iframe></div>
 <div class=brand><svg width=92 height=98 viewBox="0 0 40 42" fill=none stroke=currentColor stroke-width=1.4><path d="M20 38C-5 24 0 4 20 27C40 4 45 24 20 38ZM20 37C-2 3 11-6 20 22C29-6 42 3 20 37Z"/></svg><h1>Bridal<br><i>Atelier</i></h1><p>Virtual wedding dress try-on</p></div>
-<div class="w phone"><iframe src="mobile/?lang=en"></iframe></div></div>
+<div class="w phone"><iframe src="app/?lang=en"></iframe></div></div>
 <script>
 const [a,b]=document.querySelectorAll('iframe');
 a.onload=()=>{const s=a.contentDocument.createElement('style');s.textContent='header,.tray,#mirrors>:last-child{visibility:hidden!important}';a.contentDocument.head.append(s)};
