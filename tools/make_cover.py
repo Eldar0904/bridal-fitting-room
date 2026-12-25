@@ -18,7 +18,7 @@ h1{font:400 92px/1 Georgia,serif;letter-spacing:-3px;margin:0}p{font:27px/1.4 "S
 <div class="w phone"><iframe src="app/?lang=en"></iframe></div></div>
 <script>
 const [a,b]=document.querySelectorAll('iframe');
-a.onload=()=>{const s=a.contentDocument.createElement('style');s.textContent='header,.tray,#mirrors>:last-child{visibility:hidden!important}';a.contentDocument.head.append(s)};
+a.onload=()=>{const s=a.contentDocument.createElement('style');s.textContent='header,.look{visibility:hidden!important}.stage{display:block!important;padding:37px 50px!important}.try{width:max-content;height:550px!important;translate:-150px}';a.contentDocument.head.append(s)};
 b.onload=()=>setTimeout(()=>{const d=b.contentDocument;const s=d.createElement('style');s.textContent='.langs{display:none!important}';d.head.append(s)},300)</script>
 '''
 open('cover.html', 'w', encoding='utf-8', newline='\n').write(html)

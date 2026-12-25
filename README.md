@@ -4,7 +4,7 @@ A fitting room for wedding dresses you find online. Add a screenshot from a shop
 
 **[Landing page](https://eldar0904.github.io/bridal-fitting-room/)** · **[Open the live app](https://eldar0904.github.io/bridal-fitting-room/app/)**
 
-![Bridal Atelier: two wedding gowns in a light studio beside the phone version](cover.png)
+![Bridal Atelier: three dress pictures beside a woman wearing one of them, and the app on a phone](cover.png)
 
 **Status:** working prototype. The two example dresses in the app are drawings.
 
@@ -34,11 +34,10 @@ Pushing to `main` publishes both through GitHub Pages.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page. Both pages are in English, Kazakh and Russian: link to a language with `?lang=en`, `?lang=kk` or `?lang=ru` |
+| `index.html` | Landing page, with its own gown drawings. Both pages are in English, Kazakh and Russian: link to a language with `?lang=en`, `?lang=kk` or `?lang=ru` |
 | `app/index.html` | The app: page, styles and code. On wider screens it is shown in a phone-sized frame |
 | `app/lib/` | MediaPipe library and models, Apache License 2.0 |
 | `mobile/index.html` | Sends old links to `app/` |
-| `gowns.js` | Gown drawings for the landing page |
 | `cover.png` | Cover image, 1600 × 720 |
 | `tools/make_cover.py` | Builds `cover.html` from the real landing page and app. Serve the project folder, then screenshot the page at 1600 × 720 to update the cover |
 
